@@ -15,29 +15,26 @@
             <a href="{{ route('home') }}" class="flex items-center gap-3 group" id="logo-trigger">
                 <img src="{{ asset('img/logo.png') }}" alt="{{ config('mujijaya.name') }}" class="h-14 w-auto object-contain group-hover:scale-105 transition-transform">
             </a>
-            
+
             <!-- Desktop Menu -->
             <div class="hidden lg:flex items-center gap-8">
-                <a href="{{ route('home') }}" class="nav-link text-black font-bold hover:text-[#BB3E00] transition-colors {{ request()->routeIs('home') ? 'active text-[#BB3E00]' : '' }}">
+                <a href="{{ route('home') }}" class="nav-link text-black font-bold py-2 {{ request()->routeIs('home') ? 'active' : '' }}">
                     Beranda
                 </a>
-                <a href="{{ route('products.index') }}" class="nav-link text-black font-bold hover:text-[#BB3E00] transition-colors {{ request()->routeIs('products.*') ? 'active text-[#BB3E00]' : '' }}">
+                <a href="{{ route('about') }}" class="nav-link text-black font-bold py-2 {{ request()->routeIs('about') ? 'active' : '' }}">
+                    Tentang Kami
+                </a>
+                <a href="{{ route('products.index') }}" class="nav-link text-black font-bold py-2 {{ request()->routeIs('products.*') ? 'active' : '' }}">
                     Produk
                 </a>
-                <a href="{{ route('gallery') }}" class="nav-link text-black font-bold hover:text-[#BB3E00] transition-colors {{ request()->routeIs('gallery') ? 'active text-[#BB3E00]' : '' }}">
-                    Galeri
-                </a>
-                <a href="{{ route('blog') }}" class="nav-link text-black font-bold hover:text-[#BB3E00] transition-colors {{ request()->routeIs('blog*') ? 'active text-[#BB3E00]' : '' }}">
+                <a href="{{ route('blog') }}" class="nav-link text-black font-bold py-2 {{ request()->routeIs('blog*') ? 'active' : '' }}">
                     Artikel
                 </a>
-                <a href="{{ route('about') }}" class="nav-link text-black font-bold hover:text-[#BB3E00] transition-colors {{ request()->routeIs('about') ? 'active text-[#BB3E00]' : '' }}">
-                    Tentang
-                </a>
-                <a href="{{ route('contact.index') }}" class="nav-link text-black font-bold hover:text-[#BB3E00] transition-colors {{ request()->routeIs('contact.*') ? 'active text-[#BB3E00]' : '' }}">
-                    Kontak
+                <a href="{{ route('contact.index') }}" class="nav-link text-black font-bold py-2 {{ request()->routeIs('contact.*') ? 'active' : '' }}">
+                    Kontak Kami
                 </a>
             </div>
-            
+
             <!-- CTA Button Desktop -->
             <div class="hidden lg:block">
                 @php
@@ -45,7 +42,7 @@
                     $message = urlencode('Halo ' . config('mujijaya.name') . ', saya tertarik dengan produk Anda.');
                     $whatsappLink = "https://wa.me/{$whatsappNumber}?text={$message}";
                 @endphp
-                <a href="{{ $whatsappLink }}" 
+                <a href="{{ $whatsappLink }}"
                    target="_blank"
                    rel="noopener"
                    class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-white font-semibold">
@@ -55,7 +52,7 @@
                     Chat Sekarang
                 </a>
             </div>
-            
+
             <!-- Mobile Menu Button -->
             <button id="mobile-menu-button" class="lg:hidden p-2 hover:bg-gray-100 transition-colors">
                 <svg id="menu-icon" class="w-6 h-6 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -67,35 +64,32 @@
             </button>
         </div>
     </div>
-    
+
     <!-- Mobile Menu -->
     <div id="mobile-menu" class="hidden lg:hidden bg-[#FFFFFF] border-t border-gray-100">
         <div class="max-w-7xl mx-auto px-4 py-4 space-y-3">
-            <a href="{{ route('home') }}" class="block py-2 text-black font-bold hover:text-[#BB3E00] transition-colors {{ request()->routeIs('home') ? 'text-[#BB3E00] font-semibold' : '' }}">
+            <a href="{{ route('home') }}" class="block py-2 text-black font-bold {{ request()->routeIs('home') ? 'text-[#BB3E00]' : '' }}">
                 Beranda
             </a>
-            <a href="{{ route('products.index') }}" class="block py-2 text-black font-bold hover:text-[#BB3E00] transition-colors {{ request()->routeIs('products.*') ? 'text-[#BB3E00] font-semibold' : '' }}">
+            <a href="{{ route('about') }}" class="block py-2 text-black font-bold {{ request()->routeIs('about') ? 'text-[#BB3E00]' : '' }}">
+                Tentang Kami
+            </a>
+            <a href="{{ route('products.index') }}" class="block py-2 text-black font-bold {{ request()->routeIs('products.*') ? 'text-[#BB3E00]' : '' }}">
                 Produk
             </a>
-            <a href="{{ route('gallery') }}" class="block py-2 text-black font-bold hover:text-[#BB3E00] transition-colors {{ request()->routeIs('gallery') ? 'text-[#BB3E00] font-semibold' : '' }}">
-                Galeri
-            </a>
-            <a href="{{ route('blog') }}" class="block py-2 text-black font-bold hover:text-[#BB3E00] transition-colors {{ request()->routeIs('blog*') ? 'text-[#BB3E00] font-semibold' : '' }}">
+            <a href="{{ route('blog') }}" class="block py-2 text-black font-bold {{ request()->routeIs('blog*') ? 'text-[#BB3E00]' : '' }}">
                 Artikel
             </a>
-            <a href="{{ route('about') }}" class="block py-2 text-black font-bold hover:text-[#BB3E00] transition-colors {{ request()->routeIs('about') ? 'text-[#BB3E00] font-semibold' : '' }}">
-                Tentang
+            <a href="{{ route('contact.index') }}" class="block py-2 text-black font-bold {{ request()->routeIs('contact.*') ? 'text-[#BB3E00]' : '' }}">
+                Kontak Kami
             </a>
-            <a href="{{ route('contact.index') }}" class="block py-2 text-black font-bold hover:text-[#BB3E00] transition-colors {{ request()->routeIs('contact.*') ? 'text-[#BB3E00] font-semibold' : '' }}">
-                Kontak
-            </a>
-            
+
             @php
                 $whatsappNumber = config('mujijaya.contact.whatsapp');
                 $message = urlencode('Halo ' . config('mujijaya.name') . ', saya tertarik dengan produk Anda.');
                 $whatsappLink = "https://wa.me/{$whatsappNumber}?text={$message}";
             @endphp
-            <a href="{{ $whatsappLink }}" 
+            <a href="{{ $whatsappLink }}"
                target="_blank"
                rel="noopener"
                class="block w-full text-center py-3 bg-brand-600 text-white font-semibold mt-4">
@@ -105,7 +99,55 @@
     </div>
 </nav>
 
+<style>
+/* Smooth underline animation - left to right */
+.nav-link {
+    position: relative;
+}
+
+.nav-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #BB3E00;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav-link:hover::before,
+.nav-link.active::before {
+    transform: scaleX(1);
+}
+</style>
+
 <script>
+// Mobile Menu Toggle
+const mobileMenuButton = document.getElementById('mobile-menu-button');
+const mobileMenu = document.getElementById('mobile-menu');
+const menuIcon = document.getElementById('menu-icon');
+const closeIcon = document.getElementById('close-icon');
+
+if (mobileMenuButton) {
+    mobileMenuButton.addEventListener('click', function() {
+        mobileMenu.classList.toggle('hidden');
+        menuIcon.classList.toggle('hidden');
+        closeIcon.classList.toggle('hidden');
+    });
+}
+
+// Close mobile menu when clicking outside
+document.addEventListener('click', function(e) {
+    if (mobileMenu && !mobileMenu.contains(e.target) && !mobileMenuButton.contains(e.target)) {
+        mobileMenu.classList.add('hidden');
+        menuIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+    }
+});
+
 // Klik Logo 5x untuk akses admin
 let logoClickCount = 0;
 let logoClickTimer = null;

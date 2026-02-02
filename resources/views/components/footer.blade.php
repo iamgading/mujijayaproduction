@@ -56,22 +56,13 @@
                         <a href="{{ route('home') }}" class="text-[#993300] hover:text-[#BB3E00] transition-colors">Beranda</a>
                     </li>
                     <li>
+                        <a href="{{ route('about') }}" class="text-[#993300] hover:text-[#BB3E00] transition-colors">Tentang Kami</a>
+                    </li>
+                    <li>
                         <a href="{{ route('products.index') }}" class="text-[#993300] hover:text-[#BB3E00] transition-colors">Produk</a>
                     </li>
                     <li>
-                        <a href="{{ route('gallery') }}" class="text-[#993300] hover:text-[#BB3E00] transition-colors">Galeri</a>
-                    </li>
-                    <li>
                         <a href="{{ route('blog') }}" class="text-[#993300] hover:text-[#BB3E00] transition-colors">Artikel</a>
-                    </li>
-                    <li>
-                        <a href="{{ route('reseller') }}" class="text-[#993300] hover:text-[#BB3E00] transition-colors">Mitra</a>
-                    </li>
-                    <li>
-                        <a href="{{ route('faq') }}" class="text-[#993300] hover:text-[#BB3E00] transition-colors">FAQ</a>
-                    </li>
-                    <li>
-                        <a href="{{ route('about') }}" class="text-[#993300] hover:text-[#BB3E00] transition-colors">Tentang Kami</a>
                     </li>
                     <li>
                         <a href="{{ route('contact.index') }}" class="text-[#993300] hover:text-[#BB3E00] transition-colors">Hubungi Kami</a>

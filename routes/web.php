@@ -16,9 +16,6 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/produk', [ProductController::class, 'index'])->name('products.index');
 Route::get('/produk/{product}', [ProductController::class, 'show'])->name('products.show');
 
-// Gallery
-Route::get('/galeri', [PageController::class, 'gallery'])->name('gallery');
-
 // Blog
 Route::get('/artikel', [PageController::class, 'blog'])->name('blog');
 Route::get('/artikel/{slug}', [PageController::class, 'blogDetail'])->name('blog.show');

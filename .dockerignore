@@ -1,0 +1,12 @@
+node_modules
+npm-debug.log
+vendor
+.git
+.idea
+.env.backup
+.env.production
+*.log
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*

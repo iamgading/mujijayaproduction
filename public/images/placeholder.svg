@@ -1,0 +1,7 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="400" fill="#E5DED5"/>
+  <rect x="120" y="120" width="160" height="160" rx="8" fill="#C9BFB1"/>
+  <path d="M160 220L190 180L210 200L250 150L280 220H160Z" fill="#A89B8A"/>
+  <circle cx="170" cy="160" r="15" fill="#A89B8A"/>
+  <text x="200" y="320" font-family="Arial" font-size="16" fill="#7A6E5D" text-anchor="middle">Gambar Produk</text>
+</svg>

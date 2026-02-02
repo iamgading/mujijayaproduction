@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(php artisan tinker:*)",
+      "Bash(php artisan:*)",
+      "Bash(npm run build)",
+      "Bash(powershell:*)",
+      "Bash(python:*)",
+      "Bash(del:*)",
+      "Bash(mysql:*)",
+      "Bash(docker run:*)",
+      "Bash(timeout:*)",
+      "Bash(git init:*)",
+      "Bash(git remote add:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

@@ -8,4 +8,50 @@
 
 @theme {
     --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    
+    /* Navy Blue Theme */
+    --color-primary: #0C2C55;
+    --color-primary-hover: #082040;
+    
+    /* Branding */
+    --color-brand-50: #f0f4f8;
+    --color-brand-100: #d9e2ec;
+    --color-brand-500: #0C2C55;
+    --color-brand-600: #092344;
+    --color-brand-900: #041122;
+}
+
+/* Button & Link Styles */
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+    transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.text-primary {
+    color: var(--color-primary);
+}
+
+.border-primary {
+    border-color: var(--color-primary);
+}
+
+/* WhatsApp Popup Animation */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.wa-popup-enter {
+    animation: slideUp 0.3s ease-out forwards;
 }

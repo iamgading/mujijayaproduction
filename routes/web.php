@@ -14,14 +14,14 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 // Products
 Route::get('/produk', [ProductController::class, 'index'])->name('products.index');
-Route::get('/produk/{product}', [ProductController::class, 'show'])->name('products.show');
+Route::get('/produk/{slug}', [ProductController::class, 'show'])->name('products.show');
 
 // Blog
 Route::get('/artikel', [PageController::class, 'blog'])->name('blog');
 Route::get('/artikel/{slug}', [PageController::class, 'blogDetail'])->name('blog.show');
 
 // Reseller / Partners
-Route::get('/mitra', [PageController::class, 'reseller'])->name('reseller');
+
 
 // FAQ
 Route::get('/faq', [PageController::class, 'faq'])->name('faq');

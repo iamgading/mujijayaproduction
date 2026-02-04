@@ -1,204 +1,190 @@
-<!-- Top Welcome Bar -->
-<div class="bg-brand-600 text-white text-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-center items-center py-2">
-            <span class="font-bold text-center">Selamat Datang di Murai Muria Kudus</span>
-        </div>
-    </div>
-</div>
-
 <!-- Main Navigation -->
-<nav id="main-nav" class="bg-[#FFFFFF] sticky top-0 z-50 transition-all duration-300 border-b border-gray-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<nav id="main-nav" class="bg-gray-100/80 backdrop-blur-md fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-gray-200 font-sans">
+    <div id="navbar-content" class="max-w-[1440px] mx-auto px-6 lg:px-12 transition-opacity duration-300">
         <div class="flex justify-between items-center h-20">
-            <!-- Logo -->
-            <a href="{{ route('home') }}" class="flex items-center gap-3 group" id="logo-trigger">
-                <img src="{{ asset('img/logo.png') }}" alt="{{ config('mujijaya.name') }}" class="h-14 w-auto object-contain group-hover:scale-105 transition-transform">
+            <!-- Left: Logo Area (Text Based since image is broken) -->
+            <a href="{{ route('home') }}" class="flex items-center gap-3 group">
+                <!-- Removed broken image as requested -->
+                <div class="flex flex-col leading-none">
+                    <span class="text-[#0C2C55] font-black text-2xl tracking-tighter uppercase font-sans">
+                        MUJI JAYA
+                    </span>
+                    <span class="text-[#8B0000] text-[10px] font-bold tracking-[0.2em] uppercase">
+                        PRODUCTION
+                    </span>
+                </div>
             </a>
 
-            <!-- Desktop Menu -->
+            <!-- Center: Menu Items (BnR Style) -->
             <div class="hidden lg:flex items-center gap-8">
-                <a href="{{ route('home') }}" class="nav-link text-black font-bold py-2 {{ request()->routeIs('home') ? 'active' : '' }}">
+                <!-- Beranda -->
+                <a href="{{ route('home') }}" class="relative text-[15px] font-medium transition-colors pb-1 {{ request()->routeIs('home') ? 'text-[#0C2C55] font-bold' : 'text-gray-600 hover:text-[#0C2C55]' }} group">
+                    Beranda
+                    <span class="absolute bottom-0 left-0 h-[2px] bg-[#8B0000] transition-all duration-300 {{ request()->routeIs('home') ? 'w-full' : 'w-0 group-hover:w-full' }}"></span>
+                </a>
+                
+                <!-- Tentang Kami -->
+                <a href="{{ route('about') }}" class="relative text-[15px] font-medium transition-colors pb-1 {{ request()->routeIs('about') ? 'text-[#0C2C55] font-bold' : 'text-gray-600 hover:text-[#0C2C55]' }} group">
+                    Tentang Kami
+                    <span class="absolute bottom-0 left-0 h-[2px] bg-[#8B0000] transition-all duration-300 {{ request()->routeIs('about') ? 'w-full' : 'w-0 group-hover:w-full' }}"></span>
+                </a>
+                
+                <!-- Produk -->
+                <a href="{{ route('products.index') }}" class="relative text-[15px] font-medium transition-colors pb-1 {{ request()->routeIs('products.*') ? 'text-[#0C2C55] font-bold' : 'text-gray-600 hover:text-[#0C2C55]' }} group">
+                    Produk
+                    <span class="absolute bottom-0 left-0 h-[2px] bg-[#8B0000] transition-all duration-300 {{ request()->routeIs('products.*') ? 'w-full' : 'w-0 group-hover:w-full' }}"></span>
+                </a>
+
+                <!-- Tips & Artikel -->
+                <a href="{{ route('blog') }}" class="relative text-[15px] font-medium transition-colors pb-1 {{ request()->routeIs('blog*') ? 'text-[#0C2C55] font-bold' : 'text-gray-600 hover:text-[#0C2C55]' }} group">
+                    Tips & Artikel
+                    <span class="absolute bottom-0 left-0 h-[2px] bg-[#8B0000] transition-all duration-300 {{ request()->routeIs('blog*') ? 'w-full' : 'w-0 group-hover:w-full' }}"></span>
+                </a>
+                
+                <!-- Kontak Kami -->
+                <a href="{{ route('contact.index') }}" class="relative text-[15px] font-medium transition-colors pb-1 {{ request()->routeIs('contact.*') ? 'text-[#0C2C55] font-bold' : 'text-gray-600 hover:text-[#0C2C55]' }} group">
+                    Kontak Kami
+                    <span class="absolute bottom-0 left-0 h-[2px] bg-[#8B0000] transition-all duration-300 {{ request()->routeIs('contact.*') ? 'w-full' : 'w-0 group-hover:w-full' }}"></span>
+                </a>
+            </div>
+
+            <!-- Right: Actions -->
+            <div class="flex items-center gap-6">
+                 <!-- Shopping Bag Icon (Visual only) -->
+                 <div class="relative hidden sm:block">
+                    <svg class="w-6 h-6 text-gray-700 hover:text-[#0C2C55] cursor-pointer transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full">0</span>
+                </div>
+
+                <!-- Admin Button (Red like Ref) -->
+                <a href="{{ route('admin.login') }}" class="hidden sm:inline-flex items-center justify-center px-6 py-2 bg-[#8B0000] text-white font-bold text-sm rounded hover:bg-[#a00000] transition-colors shadow-sm">
+                    Admin MJP
+                </a>
+
+                <!-- Mobile Menu Button (Enhanced Visibility) -->
+                <button id="mobile-menu-button" class="lg:hidden p-2 bg-white rounded-lg text-[#0C2C55] hover:bg-gray-50 hover:text-[#8B0000] transition-colors shadow-md border border-gray-200 relative z-[60]">
+                    <svg id="menu-icon" class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="close-icon" class="w-7 h-7 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Overlay (Off-canvas) -->
+    <!-- Wrapper: Fixed, covers entire screen, z-index highest -->
+    <div id="mobile-menu-wrapper" class="fixed inset-0 z-[100] pointer-events-none flex justify-end font-sans">
+        <!-- Backdrop: Dark overlay -->
+        <div id="mobile-menu-backdrop" class="absolute inset-0 bg-black/60 opacity-0 transition-opacity duration-300 ease-in-out" aria-hidden="true"></div>
+        
+        <!-- Menu Panel: Right side, slides in -->
+        <div id="mobile-menu-panel" class="relative w-[85%] max-w-[320px] bg-white h-[100dvh] shadow-2xl flex flex-col translate-x-full transition-transform duration-300 ease-in-out transform border-l border-gray-100">
+            <!-- Mobile Header -->
+            <div class="px-5 py-4 border-b border-gray-50 flex items-center justify-between bg-white shrink-0">
+                <div class="flex flex-col leading-none">
+                     <span class="text-[#0C2C55] font-black text-lg tracking-tighter uppercase font-sans">
+                        MUJI JAYA
+                    </span>
+                    <span class="text-[#8B0000] text-[9px] font-bold tracking-[0.2em] uppercase">
+                        PRODUCTION
+                    </span>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <!-- Admin Button in Header -->
+                    <a href="{{ route('admin.login') }}" class="px-3 py-1 bg-[#8B0000] text-white text-[10px] font-bold uppercase tracking-wider rounded-full hover:bg-[#a00000] transition-colors shadow-sm">
+                        Admin
+                    </a>
+                    
+                    <!-- Close Button -->
+                    <button id="close-menu-button" class="p-1 text-gray-400 hover:text-red-600 transition-colors rounded-full hover:bg-gray-50 focus:outline-none">
+                        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Links -->
+            <div class="flex-1 overflow-y-auto py-4 px-6 space-y-1">
+                <a href="{{ route('home') }}" class="block px-2 py-3 border-b border-gray-50 text-base font-bold {{ request()->routeIs('home') ? 'text-[#0C2C55]' : 'text-gray-600 hover:text-[#0C2C55]' }} transition-all">
                     Beranda
                 </a>
-                <a href="{{ route('about') }}" class="nav-link text-black font-bold py-2 {{ request()->routeIs('about') ? 'active' : '' }}">
+                <a href="{{ route('about') }}" class="block px-2 py-3 border-b border-gray-50 text-base font-bold {{ request()->routeIs('about') ? 'text-[#0C2C55]' : 'text-gray-600 hover:text-[#0C2C55]' }} transition-all">
                     Tentang Kami
                 </a>
-                <a href="{{ route('products.index') }}" class="nav-link text-black font-bold py-2 {{ request()->routeIs('products.*') ? 'active' : '' }}">
+                <a href="{{ route('products.index') }}" class="block px-2 py-3 border-b border-gray-50 text-base font-bold {{ request()->routeIs('products.*') ? 'text-[#0C2C55]' : 'text-gray-600 hover:text-[#0C2C55]' }} transition-all">
                     Produk
                 </a>
-                <a href="{{ route('blog') }}" class="nav-link text-black font-bold py-2 {{ request()->routeIs('blog*') ? 'active' : '' }}">
-                    Artikel
+                <a href="{{ route('blog') }}" class="block px-2 py-3 border-b border-gray-50 text-base font-bold {{ request()->routeIs('blog*') ? 'text-[#0C2C55]' : 'text-gray-600 hover:text-[#0C2C55]' }} transition-all">
+                    Tips & Artikel
                 </a>
-                <a href="{{ route('contact.index') }}" class="nav-link text-black font-bold py-2 {{ request()->routeIs('contact.*') ? 'active' : '' }}">
+                <a href="{{ route('contact.index') }}" class="block px-2 py-3 border-b border-gray-50 text-base font-bold {{ request()->routeIs('contact.*') ? 'text-[#0C2C55]' : 'text-gray-600 hover:text-[#0C2C55]' }} transition-all">
                     Kontak Kami
                 </a>
             </div>
-
-            <!-- CTA Button Desktop -->
-            <div class="hidden lg:block">
-                @php
-                    $whatsappNumber = config('mujijaya.contact.whatsapp');
-                    $message = urlencode('Halo ' . config('mujijaya.name') . ', saya tertarik dengan produk Anda.');
-                    $whatsappLink = "https://wa.me/{$whatsappNumber}?text={$message}";
-                @endphp
-                <a href="{{ $whatsappLink }}"
-                   target="_blank"
-                   rel="noopener"
-                   class="btn-primary inline-flex items-center gap-2 px-5 py-2.5 text-white font-semibold">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                    </svg>
-                    Chat Sekarang
-                </a>
+            
+            <!-- Mobile Footer (Clean, just copyright) -->
+            <div class="p-6 border-t border-gray-50 bg-white text-center shrink-0">
+                <p class="text-[10px] text-gray-300 uppercase tracking-widest font-semibold flex flex-col items-center gap-2">
+                    <span class="w-8 h-[2px] bg-gray-100 block"></span>
+                    © {{ date('Y') }} {{ config('mujijaya.name') }}
+                </p>
             </div>
-
-            <!-- Mobile Menu Button -->
-            <button id="mobile-menu-button" class="lg:hidden p-2 hover:bg-gray-100 transition-colors">
-                <svg id="menu-icon" class="w-6 h-6 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-                <svg id="close-icon" class="w-6 h-6 text-black hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-            </button>
-        </div>
-    </div>
-
-    <!-- Mobile Menu -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-[#FFFFFF] border-t border-gray-100">
-        <div class="max-w-7xl mx-auto px-4 py-4 space-y-3">
-            <a href="{{ route('home') }}" class="block py-2 text-black font-bold {{ request()->routeIs('home') ? 'text-[#BB3E00]' : '' }}">
-                Beranda
-            </a>
-            <a href="{{ route('about') }}" class="block py-2 text-black font-bold {{ request()->routeIs('about') ? 'text-[#BB3E00]' : '' }}">
-                Tentang Kami
-            </a>
-            <a href="{{ route('products.index') }}" class="block py-2 text-black font-bold {{ request()->routeIs('products.*') ? 'text-[#BB3E00]' : '' }}">
-                Produk
-            </a>
-            <a href="{{ route('blog') }}" class="block py-2 text-black font-bold {{ request()->routeIs('blog*') ? 'text-[#BB3E00]' : '' }}">
-                Artikel
-            </a>
-            <a href="{{ route('contact.index') }}" class="block py-2 text-black font-bold {{ request()->routeIs('contact.*') ? 'text-[#BB3E00]' : '' }}">
-                Kontak Kami
-            </a>
-
-            @php
-                $whatsappNumber = config('mujijaya.contact.whatsapp');
-                $message = urlencode('Halo ' . config('mujijaya.name') . ', saya tertarik dengan produk Anda.');
-                $whatsappLink = "https://wa.me/{$whatsappNumber}?text={$message}";
-            @endphp
-            <a href="{{ $whatsappLink }}"
-               target="_blank"
-               rel="noopener"
-               class="block w-full text-center py-3 bg-brand-600 text-white font-semibold mt-4">
-                Chat via WhatsApp
-            </a>
         </div>
     </div>
 </nav>
 
-<style>
-/* Smooth underline animation - left to right */
-.nav-link {
-    position: relative;
-}
-
-.nav-link::before {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: #BB3E00;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.nav-link:hover::before,
-.nav-link.active::before {
-    transform: scaleX(1);
-}
-</style>
-
 <script>
-// Mobile Menu Toggle
-const mobileMenuButton = document.getElementById('mobile-menu-button');
-const mobileMenu = document.getElementById('mobile-menu');
-const menuIcon = document.getElementById('menu-icon');
-const closeIcon = document.getElementById('close-icon');
+    document.addEventListener('DOMContentLoaded', () => {
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const closeMenuButton = document.getElementById('close-menu-button');
+        const mobileMenuWrapper = document.getElementById('mobile-menu-wrapper');
+        const mobileMenuBackdrop = document.getElementById('mobile-menu-backdrop');
+        const mobileMenuPanel = document.getElementById('mobile-menu-panel');
+        const navbarContent = document.getElementById('navbar-content'); // Get navbar content
 
-if (mobileMenuButton) {
-    mobileMenuButton.addEventListener('click', function() {
-        mobileMenu.classList.toggle('hidden');
-        menuIcon.classList.toggle('hidden');
-        closeIcon.classList.toggle('hidden');
-    });
-}
+        function openMenu() {
+            if(!mobileMenuWrapper || !mobileMenuPanel) return;
+            
+            // Show menu
+            mobileMenuWrapper.classList.remove('pointer-events-none');
+            requestAnimationFrame(() => {
+                mobileMenuBackdrop.classList.remove('opacity-0');
+                mobileMenuPanel.classList.remove('translate-x-full');
+            });
 
-// Close mobile menu when clicking outside
-document.addEventListener('click', function(e) {
-    if (mobileMenu && !mobileMenu.contains(e.target) && !mobileMenuButton.contains(e.target)) {
-        mobileMenu.classList.add('hidden');
-        menuIcon.classList.remove('hidden');
-        closeIcon.classList.add('hidden');
-    }
-});
-
-// Klik Logo 5x untuk akses admin
-let logoClickCount = 0;
-let logoClickTimer = null;
-const logoTrigger = document.getElementById('logo-trigger');
-
-if (logoTrigger) {
-    logoTrigger.addEventListener('click', function(e) {
-        e.preventDefault();
-
-        logoClickCount++;
-
-        // Klik 3x - Tampilkan notif "Klik 2x lagi untuk buka admin panel"
-        if (logoClickCount === 3) {
-            showToast('Klik 2x lagi untuk buka admin panel');
+            // Hide Navbar Content
+            if(navbarContent) {
+                navbarContent.classList.add('opacity-0', 'pointer-events-none');
+            }
         }
 
-        // Reset timer setiap klik
-        clearTimeout(logoClickTimer);
-        logoClickTimer = setTimeout(() => {
-            logoClickCount = 0;
-        }, 2000); // Reset dalam 2 detik
+        function closeMenu() {
+            if(!mobileMenuWrapper || !mobileMenuPanel) return;
+            
+            // Hide menu
+            mobileMenuBackdrop.classList.add('opacity-0');
+            mobileMenuPanel.classList.add('translate-x-full');
+            
+            // Show Navbar Content
+            if(navbarContent) {
+                navbarContent.classList.remove('opacity-0', 'pointer-events-none');
+            }
 
-        // Klik 5x - Buka admin panel
-        if (logoClickCount === 5) {
-            @if(auth()->check() && auth()->user()->role === 'admin')
-                window.location.href = '{{ route("admin.dashboard") }}';
-            @else
-                window.location.href = '{{ route("admin.login") }}';
-            @endif
+            // Wait for transition to finish
+            setTimeout(() => {
+                mobileMenuWrapper.classList.add('pointer-events-none');
+            }, 300);
         }
+
+        if (mobileMenuButton) mobileMenuButton.addEventListener('click', openMenu);
+        if (closeMenuButton) closeMenuButton.addEventListener('click', closeMenu);
+        if (mobileMenuBackdrop) mobileMenuBackdrop.addEventListener('click', closeMenu);
     });
-}
-
-// Fungsi Toast Notification
-function showToast(message) {
-    // Hapus toast lama jika ada
-    const existingToast = document.querySelector('.admin-toast');
-    if (existingToast) {
-        existingToast.remove();
-    }
-
-    // Buat toast baru
-    const toast = document.createElement('div');
-    toast.className = 'admin-toast fixed top-20 left-1/2 transform -translate-x-1/2 bg-[#BB3E00] text-white px-6 py-3 shadow-lg z-50 text-sm font-semibold';
-    toast.textContent = message;
-
-    document.body.appendChild(toast);
-
-    // Hilangkan toast setelah 3 detik
-    setTimeout(() => {
-        toast.remove();
-    }, 3000);
-}
 </script>

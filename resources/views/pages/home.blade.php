@@ -3,577 +3,595 @@
 @section('title', 'Beranda')
 
 @section('content')
-<!-- Hero Section - Centered -->
-<section class="relative min-h-screen bg-[#F3F2EC] overflow-hidden flex items-start justify-center" style="padding-top: 10.75rem; padding-bottom: 5rem;">
-
-    <!-- Left Icon - Bird Cage -->
-    <div class="absolute left-8 md:left-16 top-1/2 -translate-y-1/2 opacity-40 md:opacity-60">
-        <svg class="w-16 h-16 md:w-24 md:h-24 text-[#BB3E00]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M20 20 L32 8 L44 20" stroke-linecap="round"/>
-            <path d="M20 20 L20 50 Q32 58 44 50 L44 20"/>
-            <line x1="26" y1="20" x2="26" y2="50"/>
-            <line x1="32" y1="8" x2="32" y2="54"/>
-            <line x1="38" y1="20" x2="38" y2="50"/>
-            <line x1="20" y1="32" x2="44" y2="32"/>
-            <line x1="20" y1="44" x2="44" y2="44"/>
-        </svg>
+<section class="min-h-[85vh] bg-white relative overflow-hidden font-sans flex flex-col justify-center items-center pt-24">
+    {{-- Background Pattern --}}
+    <div class="absolute inset-0 opacity-[0.02]" style="background-image: radial-gradient(#0C2C55 1px, transparent 1px); background-size: 24px 24px;"></div>
+    
+    {{-- Large Watermark Text (Subtle Background) --}}
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden opacity-[0.03]">
+        <span class="text-[25vw] font-black text-[#0C2C55] tracking-tighter whitespace-nowrap blur-sm transform scale-105" style="font-family: 'Inter', sans-serif;">
+            MUJI JAYA
+        </span>
     </div>
 
-    <!-- Right Icon - Bird Cage -->
-    <div class="absolute right-8 md:right-16 top-1/2 -translate-y-1/2 opacity-40 md:opacity-60">
-        <svg class="w-16 h-16 md:w-24 md:h-24 text-[#BB3E00]" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M20 20 L32 8 L44 20" stroke-linecap="round"/>
-            <path d="M20 20 L20 50 Q32 58 44 50 L44 20"/>
-            <line x1="26" y1="20" x2="26" y2="50"/>
-            <line x1="32" y1="8" x2="32" y2="54"/>
-            <line x1="38" y1="20" x2="38" y2="50"/>
-            <line x1="20" y1="32" x2="44" y2="32"/>
-            <line x1="20" y1="44" x2="44" y2="44"/>
-        </svg>
-    </div>
-
-    <!-- Top Left Decorative Icon - Feather -->
-    <div class="absolute top-16 md:top-24 left-12 md:left-24 opacity-30">
-        <svg class="w-12 h-12 md:w-16 md:h-16 text-[#BB3E00]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M8 40 Q16 8, 40 8" stroke-linecap="round"/>
-            <path d="M8 40 L14 32" stroke-linecap="round"/>
-            <path d="M8 40 L20 36" stroke-linecap="round"/>
-            <path d="M8 40 L28 30" stroke-linecap="round"/>
-            <line x1="18" y1="20" x2="22" y2="24" stroke-linecap="round"/>
-            <line x1="26" y1="14" x2="30" y2="18" stroke-linecap="round"/>
-            <line x1="34" y1="10" x2="38" y2="14" stroke-linecap="round"/>
-        </svg>
-    </div>
-
-    <!-- Top Right Decorative Icon - Perch -->
-    <div class="absolute top-16 md:top-24 right-12 md:right-24 opacity-30">
-        <svg class="w-12 h-12 md:w-16 md:h-16 text-[#BB3E00]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="8" y="32" width="32" height="4" rx="2"/>
-            <line x1="24" y1="12" x2="24" y2="32"/>
-            <rect x="12" y="8" width="24" height="4" rx="2"/>
-            <circle cx="24" cy="24" r="6" stroke-width="1.5"/>
-            <circle cx="22" cy="22" r="1.5" fill="currentColor"/>
-        </svg>
-    </div>
-
-    <!-- Bottom Left Decorative Icon - Trophy/Badge -->
-    <div class="absolute bottom-16 md:bottom-24 left-12 md:left-24 opacity-30">
-        <svg class="w-12 h-12 md:w-16 md:h-16 text-[#BB3E00]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M12 12 L8 12 L8 20 Q8 28, 16 28 L16 32 L12 32 L12 40 L36 40 L36 32 L32 32 L32 28 Q40 28, 40 20 L40 12 L36 12" stroke-linecap="round"/>
-            <path d="M16 12 Q24 4, 32 12" stroke-linecap="round"/>
-            <circle cx="24" cy="8" r="3" stroke-width="1.5"/>
-        </svg>
-    </div>
-
-    <!-- Bottom Right Decorative Icon - Star -->
-    <div class="absolute bottom-16 md:bottom-24 right-12 md:right-24 opacity-30">
-        <svg class="w-12 h-12 md:w-16 md:h-16 text-[#BB3E00]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M24 6 L28 18 L42 18 L32 28 L36 42 L24 32 L12 42 L16 28 L6 18 L20 18 Z" stroke-linejoin="round"/>
-        </svg>
-    </div>
-
-    <!-- Background Pattern - Dots -->
-    <div class="absolute inset-0 opacity-10">
-        <div class="absolute top-1/4 left-1/4 grid grid-cols-6 gap-3">
-            @for($i = 0; $i < 36; $i++)
-            <div class="w-2 h-2 bg-[#BB3E00] rounded-full"></div>
-            @endfor
-        </div>
-        <div class="absolute bottom-1/4 right-1/4 grid grid-cols-6 gap-3">
-            @for($i = 0; $i < 36; $i++)
-            <div class="w-2 h-2 bg-[#BB3E00] rounded-full"></div>
-            @endfor
-        </div>
-    </div>
-
-    <!-- Main Content - Centered -->
-    <div class="relative z-10 max-w-4xl mx-auto px-4 text-center">
-        <!-- Badge -->
-        <div class="inline-flex items-center gap-2 bg-[#BB3E00] px-4 py-2 mb-6 shadow-sm">
-            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-            </svg>
-            <span class="text-sm font-medium text-white">Murai Muria Kudus</span>
-        </div>
-
-        <!-- Heading -->
-        <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
-            Produsen Aksesoris Burung
-        </h1>
-
-        <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-[#BB3E00] mb-6">
-            Berkualitas & Terpercaya
-        </h2>
-
-        <!-- Description -->
-        <p class="text-base md:text-lg text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
-            Menyediakan sangkar burung premium, tangkringan presisi, dan aksesoris kustom untuk performa juara burung kesayangan Anda.
-        </p>
-
-        <!-- CTA Buttons -->
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="{{ route('products.index') }}"
-               class="inline-flex items-center justify-center gap-2 px-8 py-3 bg-[#BB3E00] text-white font-semibold hover:bg-[#993300] transition-all">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-                </svg>
-                Lihat Produk
-            </a>
-            <a href="{{ route('about') }}"
-               class="inline-flex items-center justify-center gap-2 px-8 py-3 bg-white text-[#BB3E00] border-2 border-[#BB3E00] font-semibold hover:bg-gray-50 transition-all">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                </svg>
-                Tentang Kami
-            </a>
-        </div>
-    </div>
-
-    <!-- Scroll Indicator -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
-        <svg class="w-6 h-6 text-[#BB3E00]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
-        </svg>
-    </div>
-</section>
-
-<!-- Jenis Produk Section -->
-<section class="py-20 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-14" data-aos="fade-up">
-            <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-900">Jenis Produk</h2>
-            <div class="mt-4 w-20 h-1 bg-brand-600 mx-auto"></div>
-        </div>
+    {{-- Main Content --}}
+    <div class="relative z-10 w-full max-w-[1200px] mx-auto px-6 flex flex-col items-center">
         
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            @foreach($categories as $index => $category)
-            <a href="{{ route('products.index', ['category' => $category->slug]) }}" 
-               class="group bg-[#F3F2EC] overflow-hidden border border-gray-200 hover:border-brand-600 transition-all duration-300 card-hover"
-               data-aos="fade-up" data-aos-delay="{{ ($index + 1) * 100 }}">
-                <!-- Image Placeholder -->
-                <div class="aspect-[4/3] bg-gray-100 flex items-center justify-center">
-                    <svg class="w-16 h-16 text-gray-300 group-hover:text-brand-600 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-                    </svg>
-                </div>
-                
-                <!-- Content -->
-                <div class="p-5">
-                    <h3 class="font-heading font-semibold text-lg text-gray-900 group-hover:text-brand-600 transition-colors">
-                        {{ $category->name }}
-                    </h3>
-                    <p class="mt-1 text-sm text-gray-500">{{ $category->products_count }} produk tersedia</p>
-                </div>
-            </a>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-<!-- About Section -->
-<section class="py-20 bg-[#F3F2EC]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            <!-- Image Side -->
-            <div class="relative" data-aos="fade-right">
-                <div class="aspect-[4/3] bg-gray-100 overflow-hidden border border-gray-200 shadow-sm">
-                    <div class="w-full h-full flex items-center justify-center">
-                        <div class="text-center">
-                            <svg class="w-20 h-20 mx-auto text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                            </svg>
-                            <p class="mt-4 text-gray-400 font-medium">Foto Workshop</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Stats Badge -->
-                <div class="absolute -bottom-4 -right-4 lg:-bottom-6 lg:-right-6 bg-brand-600 text-white px-6 py-4 shadow-xl" data-aos="zoom-in" data-aos-delay="300">
-                    <div class="text-center">
-                        <span class="block text-2xl font-heading font-bold">5+</span>
-                        <span class="text-xs text-brand-200">Tahun Pengalaman</span>
-                    </div>
-                </div>
+        {{-- Text Content Wrapper --}}
+        <div class="w-full max-w-xl text-center mb-16">
+            {{-- Badge --}}
+            <div class="mb-6" data-aos="fade-down">
+                <span class="inline-block px-4 py-1.5 bg-white border border-[#0C2C55] text-[#0C2C55] text-[10px] md:text-xs font-bold tracking-widest uppercase rounded shadow-sm">
+                    #1 Aksesoris Burung Terpercaya
+                </span>
             </div>
             
-            <!-- Text Side -->
-            <div data-aos="fade-left">
-                <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">Tentang Kami</span>
-                <h2 class="mt-3 text-2xl md:text-3xl font-heading font-bold text-gray-900 leading-tight">
-                    Produsen Aksesoris Burung Berkualitas, Terpercaya, Pengiriman Tepat Waktu
+            {{-- Brand Name (Typography Match) --}}
+            <div class="mb-6 space-y-2" data-aos="fade-up" data-aos-delay="100">
+                <h1 class="text-6xl md:text-7xl font-black text-[#0C2C55] leading-none tracking-tight font-sans">
+                    MUJI JAYA
+                </h1>
+                <h2 class="text-5xl md:text-6xl font-black text-transparent leading-none tracking-tight font-sans" style="-webkit-text-stroke: 1.5px #0C2C55;">
+                    PRODUCTION
                 </h2>
-                
-                <div class="mt-6 space-y-4 text-gray-600 leading-relaxed text-sm md:text-base">
-                    <p>
-                        <strong class="text-gray-900">{{ config('mujijaya.name') }}</strong> berdiri sebagai produsen dengan fokus di bidang aksesoris burung. Beralamat di <strong class="text-gray-900">{{ config('mujijaya.contact.address') }}</strong>.
-                    </p>
-                    <p>
-                        Kami menawarkan kerja sama dalam pembuatan berbagai aksesoris burung untuk kebutuhan Anda. {{ config('mujijaya.name') }} telah dipercaya oleh banyak pecinta burung dan toko-toko di wilayah Jawa Tengah, Jawa Timur, Jawa Barat, dan Yogyakarta.
-                    </p>
-                </div>
-                
-                <a href="{{ route('about') }}" 
-                   class="mt-8 inline-flex items-center gap-2 text-brand-600 font-semibold hover:text-brand-800 transition-colors">
-                    Lihat Selengkapnya
-                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </div>
+            
+            {{-- Description --}}
+            <div class="mb-8 max-w-sm mx-auto" data-aos="fade-up" data-aos-delay="200">
+                <p class="text-gray-500 text-sm md:text-base leading-relaxed font-sans">
+                    Menyediakan kebutuhan aksesoris burung berkualitas dengan pengerjaan presisi untuk kepuasan penghobi.
+                </p>
+            </div>
+            
+            {{-- CTA Buttons - Compact & Flattened Style --}}
+            <div class="flex flex-col gap-3 max-w-sm mx-auto w-full" data-aos="fade-up" data-aos-delay="300">
+                {{-- Secondary Button (Navy) - Tentang Kami --}}
+                <a href="{{ route('about') }}"
+                   class="w-full inline-flex items-center justify-center px-6 py-3 bg-[#0C2C55] text-white font-bold text-sm uppercase tracking-wide rounded-lg hover:bg-[#0a254a] transition-all shadow hover:shadow-md">
+                    Tentang Kami
+                </a>
+
+                {{-- Primary Button (White/Outline) - Produk --}}
+                <a href="{{ route('products.index') }}"
+                   class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-white border border-gray-300 text-[#0C2C55] font-bold text-sm uppercase tracking-wide rounded-lg hover:border-[#0C2C55] hover:bg-gray-50 transition-all shadow-sm group">
+                    <svg class="w-4 h-4 text-[#0C2C55] group-hover:-translate-y-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                     </svg>
+                    Produk Kami
                 </a>
             </div>
         </div>
+
+    </div>
+</section>
+
+<!-- About Banner Section -->
+<section class="relative py-24 bg-[#0C2C55] overflow-hidden font-sans">
+    {{-- Decorative Accent Pattern --}}
+    <div class="absolute inset-0 opacity-10">
+        <div class="absolute top-0 left-0 w-96 h-96 bg-white/10 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-80 h-80 bg-[#8B0000]/30 rounded-full translate-x-1/3 translate-y-1/3"></div>
+        <div class="absolute top-1/2 left-1/4 w-40 h-40 border border-white/20 rounded-full"></div>
+    </div>
+    {{-- Decorative Wave Patterns (Desktop & Mobile) --}}
+    <div class="absolute left-0 top-0 bottom-0 w-1/3 md:w-1/4 pointer-events-none opacity-20">
+        <svg class="w-full h-full" viewBox="0 0 200 400" fill="none" preserveAspectRatio="none">
+            <path d="M0,0 Q80,100 20,200 T0,400" stroke="white" stroke-width="1.5" fill="none"/>
+            <path d="M30,0 Q110,100 50,200 T30,400" stroke="white" stroke-width="0.8" fill="none"/>
+        </svg>
+    </div>
+    <div class="absolute right-0 top-0 bottom-0 w-1/3 md:w-1/4 pointer-events-none opacity-20 rotate-180">
+        <svg class="w-full h-full" viewBox="0 0 200 400" fill="none" preserveAspectRatio="none">
+            <path d="M0,0 Q80,100 20,200 T0,400" stroke="white" stroke-width="1.5" fill="none"/>
+            <path d="M30,0 Q110,100 50,200 T30,400" stroke="white" stroke-width="0.8" fill="none"/>
+        </svg>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center" data-aos="fade-up">
+        <div class="mb-4">
+            <span class="text-white/80 text-xl md:text-2xl font-light tracking-wide block mb-2">Sekilas tentang</span>
+            <h2 class="text-5xl md:text-7xl font-black text-white tracking-tight uppercase">
+                MUJI JAYA
+            </h2>
+        </div>
+        
+        <p class="text-white/80 text-lg md:text-xl leading-relaxed max-w-3xl mx-auto font-light mt-8">
+            <strong class="font-bold text-white">{{ config('mujijaya.name') }}</strong> adalah produsen aksesoris burung yang telah lama menjadi pilihan utama pecinta burung di seluruh negeri. Berdiri dengan misi untuk menciptakan sangkar dan aksesoris yang tidak hanya indah secara estetika, tetapi juga nyaman dan aman.
+        </p>
     </div>
 </section>
 
 <!-- Featured Products Section -->
-@if($featuredProducts->count() > 0)
-<section class="py-20 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-end gap-4 mb-12" data-aos="fade-up">
-            <div>
-                <span class="text-brand-600 font-semibold text-sm uppercase tracking-wider">Koleksi Terbaik</span>
-                <h2 class="mt-2 text-3xl md:text-4xl font-heading font-bold text-gray-900">Produk Unggulan</h2>
+<section class="py-20 bg-white font-sans">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+        <!-- Header (Centered) -->
+        <div class="text-center mb-12">
+            <div data-aos="fade-up">
+                <span class="text-[#0C2C55] font-bold text-sm tracking-widest uppercase mb-2 block">Katalog</span>
+                <h2 class="text-4xl font-extrabold text-gray-900 font-sans tracking-tight">Produk Unggulan</h2>
             </div>
-            <a href="{{ route('products.index') }}" class="inline-flex items-center gap-2 text-brand-600 font-semibold hover:text-brand-800 transition-colors">
-                Lihat Semua
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        </div>
+        
+        <!-- Grid 4 Columns (Static Update) -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <!-- Product 1: Ebod -->
+            <div data-aos="fade-up" data-aos-delay="100">
+                <a href="{{ route('products.show', 'sangkar-murai-ebod-decal') }}" class="block bg-white rounded-lg border border-gray-100 overflow-hidden hover:shadow-lg transition-all group">
+                    <div class="relative aspect-square bg-gray-50 overflow-hidden">
+                        <img src="{{ asset('images/products/EBOD.png') }}" alt="Sangkar Murai Ebod Decal" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-900 text-sm md:text-base line-clamp-2 mb-2 group-hover:text-[#0C2C55] transition-colors">Sangkar Murai Ebod Decal</h3>
+                        <p class="text-[#8B0000] font-bold text-lg">Rp 950.000</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Product 2: BnR -->
+            <div data-aos="fade-up" data-aos-delay="200">
+                <a href="{{ route('products.show', 'sangkar-murai-bnr-water-decal-reborn') }}" class="block bg-white rounded-lg border border-gray-100 overflow-hidden hover:shadow-lg transition-all group">
+                    <div class="relative aspect-square bg-gray-50 overflow-hidden">
+                        <img src="{{ asset('images/products/BNR.jpg') }}" alt="Sangkar Murai BnR Water Decal Reborn" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-900 text-sm md:text-base line-clamp-2 mb-2 group-hover:text-[#0C2C55] transition-colors">Sangkar Murai BnR Water Decal Reborn</h3>
+                        <p class="text-[#8B0000] font-bold text-lg">Rp 1.600.000</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Product 3: SORSEM -->
+            <div data-aos="fade-up" data-aos-delay="300">
+                <a href="{{ route('products.show', 'sangkar-murai-sorsem-premium') }}" class="block bg-white rounded-lg border border-gray-100 overflow-hidden hover:shadow-lg transition-all group">
+                    <div class="relative aspect-square bg-gray-50 overflow-hidden">
+                        <img src="{{ asset('images/products/SORSEM.png') }}" alt="Sangkar Murai SORSEM Premium" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-900 text-sm md:text-base line-clamp-2 mb-2 group-hover:text-[#0C2C55] transition-colors">Sangkar Murai SORSEM Premium</h3>
+                        <p class="text-[#8B0000] font-bold text-lg">Rp 2.000.000</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Product 4: SMR -->
+            <div data-aos="fade-up" data-aos-delay="400">
+                <a href="{{ route('products.show', 'sangkar-smr-premium') }}" class="block bg-white rounded-lg border border-gray-100 overflow-hidden hover:shadow-lg transition-all group">
+                    <div class="relative aspect-square bg-gray-50 overflow-hidden">
+                        <img src="{{ asset('images/products/SMR.png') }}" alt="Sangkar SMR Premium" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-gray-900 text-sm md:text-base line-clamp-2 mb-2 group-hover:text-[#0C2C55] transition-colors">Sangkar SMR Premium</h3>
+                        <p class="text-[#8B0000] font-bold text-lg">Rp 2.600.000</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+        <!-- Force Update: {{ date('Y-m-d H:i:s') }} -->
+
+        <!-- View More Button (Bottom Center) -->
+        <div class="text-center" data-aos="fade-up">
+            <a href="{{ route('products.index') }}" class="inline-flex items-center justify-center gap-2 px-8 py-3 bg-white border border-gray-200 text-[#0C2C55] font-bold text-base hover:bg-gray-50 hover:text-[#8B0000] hover:border-[#8B0000] transition-all rounded shadow-sm group">
+                Lihat Selengkapnya
+                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                 </svg>
             </a>
         </div>
-        
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            @foreach($featuredProducts->take(3) as $index => $product)
-                <div data-aos="fade-up" data-aos-delay="{{ ($index + 1) * 100 }}">
-                    @include('components.product-card', ['product' => $product])
-                </div>
-            @endforeach
-        </div>
     </div>
 </section>
-@endif
 
-<!-- Order Steps Section -->
-<section class="py-20 bg-brand-600 text-white relative overflow-hidden">
-    <!-- Decorative Pattern -->
-    <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ffffff 1px, transparent 1px); background-size: 30px 30px;"></div>
-    
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="text-center mb-16" data-aos="fade-up">
-            <span class="text-brand-200 font-semibold text-sm uppercase tracking-wider">Proses Pemesanan</span>
-            <h2 class="mt-2 text-3xl md:text-4xl font-heading font-bold text-white">Cara Order</h2>
-        </div>
-        
-        <!-- Timeline -->
-        <div class="relative">
-            <!-- Connection Line -->
-            <div class="hidden md:block absolute top-12 left-0 right-0 h-0.5 bg-white/20"></div>
+<!-- CTA Section -->
+<section class="py-16 bg-[#8B0000]">
+    <div class="max-w-5xl mx-auto px-6 lg:px-12">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-12 text-center md:text-left">
+            <!-- Left: Logo & Button -->
+            <div data-aos="fade-right">
+                <!-- Logo Layout -->
+                <div class="flex flex-col leading-none mb-6 items-center md:items-start">
+                    <span class="text-white font-black text-4xl tracking-tighter uppercase font-sans">
+                        MUJI JAYA
+                    </span>
+                    <span class="text-white/80 text-sm font-bold tracking-[0.3em] uppercase mt-1">
+                        PRODUCTION
+                    </span>
+                </div>
+                
+                <p class="text-white/80 text-lg mb-6 max-w-md">
+                    Siap membantu kebutuhan aksesoris burung Anda. Hubungi kami sekarang!
+                </p>
+                
+                <a href="https://wa.me/{{ config('mujijaya.contact.phone') }}" target="_blank" class="inline-flex items-center gap-2 px-8 py-3 bg-[#25D366] text-white font-bold text-lg rounded-full hover:bg-[#1fb355] transition-all shadow-lg transform hover:-translate-y-1">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.017-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                    </svg>
+                    Order via WhatsApp
+                </a>
+            </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-4">
-                <!-- Step 1 -->
-                <div class="relative flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="100">
-                    <div class="relative z-10 w-24 h-24 bg-brand-700 border-2 border-brand-400 group-hover:bg-white group-hover:border-white transition-all duration-300 flex flex-col items-center justify-center shadow-lg transform group-hover:-translate-y-2">
-                        <span class="absolute -top-3 -right-3 w-8 h-8 bg-brand-500 text-white border-2 border-brand-700 flex items-center justify-center text-sm font-bold shadow-md">1</span>
-                        <svg class="w-10 h-10 text-white group-hover:text-brand-800 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-                        </svg>
-                    </div>
-                    <h3 class="mt-6 text-lg font-heading font-bold text-white">Chat WhatsApp</h3>
-                    <p class="mt-2 text-brand-200 text-sm max-w-[180px]">Hubungi kami via WhatsApp untuk diskusi produk</p>
-                </div>
-                
-                <!-- Step 2 -->
-                <div class="relative flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="200">
-                    <div class="relative z-10 w-24 h-24 bg-brand-700 border-2 border-brand-400 group-hover:bg-white group-hover:border-white transition-all duration-300 flex flex-col items-center justify-center shadow-lg transform group-hover:-translate-y-2">
-                        <span class="absolute -top-3 -right-3 w-8 h-8 bg-brand-500 text-white border-2 border-brand-700 flex items-center justify-center text-sm font-bold shadow-md">2</span>
-                        <svg class="w-10 h-10 text-white group-hover:text-brand-800 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-                        </svg>
-                    </div>
-                    <h3 class="mt-6 text-lg font-heading font-bold text-white">Konfirmasi Order</h3>
-                    <p class="mt-2 text-brand-200 text-sm max-w-[180px]">Tentukan jenis, jumlah, dan detail pesanan</p>
-                </div>
-                
-                <!-- Step 3 -->
-                <div class="relative flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="300">
-                    <div class="relative z-10 w-24 h-24 bg-brand-700 border-2 border-brand-400 group-hover:bg-white group-hover:border-white transition-all duration-300 flex flex-col items-center justify-center shadow-lg transform group-hover:-translate-y-2">
-                        <span class="absolute -top-3 -right-3 w-8 h-8 bg-brand-500 text-white border-2 border-brand-700 flex items-center justify-center text-sm font-bold shadow-md">3</span>
-                        <svg class="w-10 h-10 text-white group-hover:text-brand-800 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                        </svg>
-                    </div>
-                    <h3 class="mt-6 text-lg font-heading font-bold text-white">Proses Produksi</h3>
-                    <p class="mt-2 text-brand-200 text-sm max-w-[180px]">Kami produksi dengan teliti dan berkualitas</p>
-                </div>
-                
-                <!-- Step 4 -->
-                <div class="relative flex flex-col items-center text-center group" data-aos="fade-up" data-aos-delay="400">
-                    <div class="relative z-10 w-24 h-24 bg-brand-700 border-2 border-brand-400 group-hover:bg-white group-hover:border-white transition-all duration-300 flex flex-col items-center justify-center shadow-lg transform group-hover:-translate-y-2">
-                        <span class="absolute -top-3 -right-3 w-8 h-8 bg-brand-500 text-white border-2 border-brand-700 flex items-center justify-center text-sm font-bold shadow-md">4</span>
-                        <svg class="w-10 h-10 text-white group-hover:text-brand-800 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
-                        </svg>
-                    </div>
-                    <h3 class="mt-6 text-lg font-heading font-bold text-white">Pengiriman</h3>
-                    <p class="mt-2 text-brand-200 text-sm max-w-[180px]">Barang dikirim dengan packing aman</p>
-                </div>
+            <!-- Right: Decorative Element (Shopping/Communication Icon) -->
+            <div class="flex-shrink-0 w-48 md:w-64 flex justify-center opacity-30" data-aos="fade-left">
+                <svg class="w-full h-auto max-w-[150px]" viewBox="0 0 100 100" fill="none">
+                    {{-- Shopping Bag Icon --}}
+                    <rect x="20" y="30" width="60" height="55" rx="5" stroke="white" stroke-width="2" fill="none"/>
+                    <path d="M35 30 V25 Q35 15 50 15 Q65 15 65 25 V30" stroke="white" stroke-width="2" fill="none"/>
+                    <circle cx="38" cy="50" r="3" fill="white"/>
+                    <circle cx="62" cy="50" r="3" fill="white"/>
+                    <path d="M40 65 Q50 72 60 65" stroke="white" stroke-width="2" fill="none"/>
+                </svg>
             </div>
         </div>
     </div>
 </section>
 
 <!-- Why Choose Us Section -->
-<section class="py-20 bg-[#F3F2EC]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Section Title (Standardized Green) -->
+<section class="py-20 bg-gray-50 font-sans">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
         <div class="text-center mb-16" data-aos="fade-up">
-            <h2 class="text-3xl md:text-4xl font-heading font-bold text-gray-900">Kenapa Memilih Kami?</h2>
-            <!-- Changed separator line to brand-600 to match footer -->
-            <div class="mt-4 w-24 h-1 bg-brand-600 mx-auto"></div>
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 font-sans">Kenapa Memilih Kami?</h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- Feature 1 -->
-            <div class="flex flex-col items-center text-center bg-gray-50 p-8 transition-all hover:shadow-lg" data-aos="fade-up" data-aos-delay="100">
-                <!-- Icon: Simple Black as per reference -->
-                <div class="mb-6 scale-110">
-                    <svg class="w-12 h-12 text-gray-900" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke="none"/>
-                    </svg>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
+            <!-- Card 1: Produk Kualitas -->
+            <div class="bg-white p-6 md:p-8 rounded-lg text-center hover:shadow-lg transition-shadow duration-300 border border-gray-100" data-aos="fade-up" data-aos-delay="100">
+                <div class="flex justify-center mb-4 md:mb-6">
+                    <div class="w-16 h-16 md:w-20 md:h-20 bg-[#0C2C55]/10 rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 md:w-10 md:h-10 text-[#0C2C55]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+                        </svg>
+                    </div>
                 </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3 font-heading">Produk Berkualitas & Tahan Lama</h3>
-                <p class="text-gray-600 leading-relaxed text-sm font-body">Setiap produk dibuat dari bahan pilihan yang kuat dan awet, seperti tangkringan kayu berkualitas serta cover kandang tahan cuaca.</p>
+                <h3 class="text-lg md:text-xl font-bold text-gray-900 mb-3 font-sans">Produk Kualitas</h3>
+                <p class="text-gray-600 text-sm leading-relaxed font-sans">
+                    Setiap produk dibuat dari bahan pilihan yang kuat, awet, dan terjamin kualitasnya.
+                </p>
             </div>
-
-            <!-- Feature 2 -->
-            <div class="flex flex-col items-center text-center bg-gray-50 p-8 transition-all hover:shadow-lg" data-aos="fade-up" data-aos-delay="200">
-                <div class="mb-6 scale-110">
-                    <svg class="w-12 h-12 text-gray-900" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
+            
+            <!-- Card 2: Harga Kompetitif -->
+            <div class="bg-white p-6 md:p-8 rounded-lg text-center hover:shadow-lg transition-shadow duration-300 border border-gray-100" data-aos="fade-up" data-aos-delay="200">
+                <div class="flex justify-center mb-4 md:mb-6">
+                    <div class="w-16 h-16 md:w-20 md:h-20 bg-[#0C2C55]/10 rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 md:w-10 md:h-10 text-[#0C2C55]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
                 </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3 font-heading">Harga Terjangkau & Kompetitif</h3>
-                <p class="text-gray-600 leading-relaxed text-sm font-body">Menawarkan produk berkualitas dengan harga yang ramah di kantong, cocok untuk penghobi burung, komunitas, hingga reseller.</p>
+                <h3 class="text-lg md:text-xl font-bold text-gray-900 mb-3 font-sans">Harga Kompetitif</h3>
+                <p class="text-gray-600 text-sm leading-relaxed font-sans">
+                    Harga terjangkau tanpa mengorbankan kualitas, cocok untuk penghobi hingga reseller.
+                </p>
             </div>
-
-            <!-- Feature 3 -->
-            <div class="flex flex-col items-center text-center bg-gray-50 p-8 transition-all hover:shadow-lg" data-aos="fade-up" data-aos-delay="300">
-                <div class="mb-6 scale-110">
-                    <svg class="w-12 h-12 text-gray-900" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
-                    </svg>
+            
+            <!-- Card 3: Pelayanan Ramah -->
+            <div class="bg-white p-6 md:p-8 rounded-lg text-center hover:shadow-lg transition-shadow duration-300 border border-gray-100" data-aos="fade-up" data-aos-delay="300">
+                <div class="flex justify-center mb-4 md:mb-6">
+                    <div class="w-16 h-16 md:w-20 md:h-20 bg-[#0C2C55]/10 rounded-full flex items-center justify-center">
+                        <svg class="w-8 h-8 md:w-10 md:h-10 text-[#0C2C55]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
                 </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3 font-heading">Desain Custom & Beragam</h3>
-                <p class="text-gray-600 leading-relaxed text-sm font-body">Menyediakan berbagai desain menarik untuk aksesoris burung, kaos komunitas, dan cover kandang yang bisa disesuaikan.</p>
-            </div>
-
-            <!-- Feature 4 -->
-            <div class="flex flex-col items-center text-center bg-gray-50 p-8 transition-all hover:shadow-lg" data-aos="fade-up" data-aos-delay="400">
-                <div class="mb-6 scale-110">
-                    <svg class="w-12 h-12 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                    </svg>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3 font-heading">Melayani Grosir & Eceran</h3>
-                <p class="text-gray-600 leading-relaxed text-sm font-body">Bisa membeli satuan atau dalam jumlah besar dengan harga khusus untuk toko burung, komunitas, atau event perlombaan.</p>
-            </div>
-
-            <!-- Feature 5 -->
-            <div class="flex flex-col items-center text-center bg-gray-50 p-8 transition-all hover:shadow-lg" data-aos="fade-up" data-aos-delay="500">
-                <div class="mb-6 scale-110">
-                    <svg class="w-12 h-12 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
-                    </svg>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3 font-heading">Pengiriman Cepat & Aman</h3>
-                <p class="text-gray-600 leading-relaxed text-sm font-body">Melayani pengiriman ke seluruh Indonesia dengan packing yang rapi dan aman agar produk sampai dalam kondisi terbaik.</p>
-            </div>
-
-            <!-- Feature 6 -->
-            <div class="flex flex-col items-center text-center bg-gray-50 p-8 transition-all hover:shadow-lg" data-aos="fade-up" data-aos-delay="600">
-                <div class="mb-6 scale-110">
-                    <svg class="w-12 h-12 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                </div>
-                <h3 class="text-xl font-bold text-gray-900 mb-3 font-heading">Pelayanan Ramah & Responsif</h3>
-                <p class="text-gray-600 leading-relaxed text-sm font-body">Tim kami siap membantu dan memberikan rekomendasi terbaik sesuai kebutuhan pelanggan.</p>
+                <h3 class="text-lg md:text-xl font-bold text-gray-900 mb-3 font-sans">Pelayanan Ramah</h3>
+                <p class="text-gray-600 text-sm leading-relaxed font-sans">
+                    Tim kami siap membantu dan memberikan rekomendasi terbaik.
+                </p>
             </div>
         </div>
     </div>
 </section>
 
 <!-- Testimonials Section -->
-<section class="py-20 bg-[#F3F2EC] border-t border-gray-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6" data-aos="fade-up">
-            <div>
-                <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">Testimoni</span>
-                <h2 class="mt-2 text-3xl md:text-4xl font-heading font-bold text-gray-900">Kata Mereka Tentang Kami</h2>
+<section class="py-20 bg-gray-50 font-sans overflow-hidden">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+        <!-- Header & Nav (Centered as requested) -->
+        <div class="text-center mb-12" data-aos="fade-up">
+            <span class="text-[#8B0000] font-bold text-sm tracking-widest uppercase mb-2 block">Testimoni</span>
+            <h2 class="text-4xl font-extrabold text-gray-900 font-sans tracking-tight">Apa Kata Mereka?</h2>
+        </div>
+        
+        <!-- Slider Container -->
+        <div class="relative group">
+             <!-- Nav Buttons - Absolute Overlay on Desktop -->
+             <button id="prevTestimonial" class="absolute left-0 top-1/2 -translate-y-1/2 -ml-5 z-10 w-12 h-12 rounded-full bg-white border border-gray-200 text-gray-700 hidden md:flex items-center justify-center hover:bg-[#8B0000] hover:text-white hover:border-[#8B0000] transition-all shadow-md opacity-0 group-hover:opacity-100">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                </svg>
+            </button>
+            <button id="nextTestimonial" class="absolute right-0 top-1/2 -translate-y-1/2 -mr-5 z-10 w-12 h-12 rounded-full bg-white border border-gray-200 text-gray-700 hidden md:flex items-center justify-center hover:bg-[#8B0000] hover:text-white hover:border-[#8B0000] transition-all shadow-md opacity-0 group-hover:opacity-100">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </button>
+
+            <div id="testimonialSlider" class="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide -mx-4 px-4 scroll-smooth">
+                @foreach($testimonials as $testimonial)
+                <div class="min-w-[85%] md:min-w-[40%] lg:min-w-[32%] bg-white p-8 rounded-2xl shadow-sm border border-gray-100 snap-center flex flex-col h-full hover:shadow-md transition-shadow duration-300">
+                    <!-- Header: Name & Stars -->
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-900 font-sans">{{ $testimonial['name'] }}</h3>
+                            <span class="text-xs text-gray-400 font-sans block mt-1">{{ $testimonial['location'] }}</span>
+                        </div>
+                        <div class="flex text-yellow-400">
+                            @for($i=0; $i < ($testimonial['rating'] ?? 5); $i++)
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                            @endfor
+                        </div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <p class="text-gray-600 text-[15px] leading-relaxed font-sans flex-grow border-t border-gray-50 pt-4">
+                        "{{ $testimonial['content'] }}"
+                    </p>
+                </div>
+                @endforeach
             </div>
-            <div class="flex gap-2">
-                <button id="testi-prev" class="w-12 h-12 border border-gray-200 flex items-center justify-center hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-all">
+
+            <!-- Mobile Navigation Buttons -->
+            <div class="flex justify-center gap-4 mt-6 md:hidden">
+                <button id="prevTestimonialMobile" class="w-10 h-10 rounded-full bg-white border border-gray-200 text-gray-600 flex items-center justify-center hover:bg-[#8B0000] hover:text-white hover:border-[#8B0000] transition-all shadow-sm">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                     </svg>
                 </button>
-                <button id="testi-next" class="w-12 h-12 border border-gray-200 flex items-center justify-center hover:bg-brand-600 hover:text-white hover:border-brand-600 transition-all">
+                <button id="nextTestimonialMobile" class="w-10 h-10 rounded-full bg-white border border-gray-200 text-gray-600 flex items-center justify-center hover:bg-[#8B0000] hover:text-white hover:border-[#8B0000] transition-all shadow-sm">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                     </svg>
                 </button>
             </div>
         </div>
-        
-        <!-- Clean Slider -->
-        <div class="overflow-hidden" data-aos="fade-up">
-            <div id="testi-track" class="flex gap-6 transition-transform duration-500 ease-out">
-                @php
-                $testimonials = [
-                    ['name' => 'Budi "Gacor"', 'role' => 'Kicau Mania Smg', 'text' => 'Gokil sih tangkringannya! Burung gue jadi anteng, ga licin. Auto juara latber kemarin! 😎'],
-                    ['name' => 'Mas Tio', 'role' => 'Juragan Lovebird', 'text' => 'Cover kandangnya kece badai. Bahannya adem, burung ga kepanasan pas dijemur tipis-tipis.'],
-                    ['name' => 'Bang Jago', 'role' => 'Pemain Murai', 'text' => 'Udah langganan lama, rapi banget garapannya. Muji Jaya emang ga ada obat! 🔥'],
-                    ['name' => 'Rian Kacer', 'role' => 'Komunitas Kacer', 'text' => 'Respon admin gercep, pengiriman sat set. Barang sampe dengan aman sentosa.'],
-                    ['name' => 'Pak De Slamet', 'role' => 'Penghobi Lawas', 'text' => 'Mantap surantap. Kayu jatinya beneran tua, kokoh banget buat burung gede.'],
-                    ['name' => 'Dani Ciblek', 'role' => 'Masteran Jogja', 'text' => 'Kecil-kecil cabe rawit, aksesoris kecilnya detail banget. Suka sama finishingnya!'],
-                    ['name' => 'Om Hary', 'role' => 'Breeder Kenari', 'text' => 'Buat breeding cocok banget nih tangkringannya. Burung nyaman, produksi lancar jaya.'],
-                    ['name' => 'Mbak Yuni', 'role' => 'Kicau Maniawati', 'text' => 'Jarang-jarang nemu produsen yang ramah gini. Konsultasi diladenin sampe paham. ❤️'],
-                    ['name' => 'Sultan Anis', 'role' => 'Kolektor Merah', 'text' => 'Mewah banget look-nya. Dipake kontes nasional ga malu-maluin. Keren parah! ✨'],
-                    ['name' => 'Cak Imin', 'role' => 'Bakul Sangkar', 'text' => 'Stok buat toko selalu ambil di sini. Harga bersahabat, kualitas pejabat.'],
-                    ['name' => 'Rio "Speed"', 'role' => 'Gantangan Solo', 'text' => 'Pengiriman cepet banget woi! Pesen pagi, besok udah sampe. Salut sama pelayanannya.'],
-                    ['name' => 'Doni Cucak', 'role' => 'Team Hore', 'text' => 'Finishing halusnya kebangetan. Burung jadi betah, gacor terus seharian.'],
-                    ['name' => 'Eko Branjangan', 'role' => 'Komunitas B.M.', 'text' => 'Tangkringan batu apung-nya juara! Kuku burung jadi rapi, ga perlu potong rutin.'],
-                ];
-                @endphp
-                
-                @foreach($testimonials as $t)
-                <div class="min-w-[300px] md:min-w-[400px] bg-gray-50 border border-gray-100 p-8 hover:border-brand-200 transition-colors">
-                    <div class="flex items-center gap-1 mb-4">
-                        @for($i=0; $i<5; $i++) <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg> @endfor
-                    </div>
-                    <p class="text-gray-600 text-[15px] leading-relaxed mb-6">"{{ $t['text'] }}"</p>
-                    <div class="flex items-center gap-4">
-                        <div class="w-10 h-10 bg-brand-100 flex items-center justify-center font-bold text-brand-600 text-sm">
-                            {{ substr($t['name'], 0, 1) }}
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-gray-900 text-sm">{{ $t['name'] }}</h4>
-                            <span class="text-xs text-gray-500">{{ $t['role'] }}</span>
-                        </div>
-                    </div>
-                </div>
-                @endforeach
-            </div>
-        </div>
     </div>
 </section>
 
-<!-- FAQ Section -->
-<section class="py-20 bg-gray-50">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12" data-aos="fade-up">
-            <span class="text-brand-600 font-bold text-sm uppercase tracking-wider">FAQ</span>
-            <h2 class="mt-2 text-3xl md:text-4xl font-heading font-bold text-gray-900">Pertanyaan Populer</h2>
+<!-- Articles Section (Compact List) -->
+<section class="py-12 bg-gray-50 font-sans">
+    <div class="max-w-4xl mx-auto px-6">
+        <!-- Header -->
+        <div class="text-center mb-8" data-aos="fade-up">
+            <h2 class="text-2xl font-bold text-gray-900 font-sans">Artikel & Tips</h2>
         </div>
         
-        <div class="space-y-4" data-aos="fade-up" data-aos-delay="100">
-            @if(isset($faqs))
-                @foreach($faqs as $index => $faq)
-                <div class="bg-[#F3F2EC] border border-gray-100 overflow-hidden hover:border-brand-200 transition-colors">
-                    <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
-                        <span class="font-bold text-gray-900 pr-8">{{ $faq['question'] }}</span>
-                        <span class="icon transition-transform duration-300">
-                            <svg class="w-5 h-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </span>
-                    </button>
-                    <div class="faq-content hidden px-6 pb-6 pt-0">
-                        <p class="text-gray-600 leading-relaxed">{{ $faq['answer'] }}</p>
-                    </div>
+        <!-- Compact Articles List -->
+        <div class="flex flex-col gap-3">
+            <!-- Article 1 -->
+            <a href="{{ route('blog.show', 'tips-memilih-tangkringan-yang-tepat') }}" class="flex items-center gap-4 bg-white p-4 rounded-lg border border-gray-100 hover:shadow-md hover:border-[#8B0000]/30 transition-all group" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-14 h-14 flex-shrink-0 bg-gradient-to-br from-[#0C2C55] to-[#1a4b8c] rounded-lg flex items-center justify-center">
+                    <svg class="w-7 h-7 text-white/50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                    </svg>
                 </div>
-                @endforeach
-            @endif
+                <div class="flex-1 min-w-0">
+                    <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#8B0000] transition-colors truncate">Tips Memilih Tangkringan yang Tepat</h3>
+                    <p class="text-xs text-gray-500 mt-0.5">Tips & Trik</p>
+                </div>
+                <svg class="w-5 h-5 text-gray-400 group-hover:text-[#8B0000] group-hover:translate-x-1 transition-all flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </a>
             
-            <div class="text-center mt-8">
-                <a href="{{ route('faq') }}" class="text-brand-600 font-semibold hover:text-brand-600 hover:underline">Lihat Lebih Banyak Pertanyaan &rarr;</a>
+            <!-- Article 2 -->
+            <a href="{{ route('blog.show', 'cara-merawat-cover-kandang-agar-awet') }}" class="flex items-center gap-4 bg-white p-4 rounded-lg border border-gray-100 hover:shadow-md hover:border-[#8B0000]/30 transition-all group" data-aos="fade-up" data-aos-delay="200">
+                <div class="w-14 h-14 flex-shrink-0 bg-gradient-to-br from-[#8B0000] to-[#a52a2a] rounded-lg flex items-center justify-center">
+                    <svg class="w-7 h-7 text-white/50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                    </svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#8B0000] transition-colors truncate">Cara Merawat Cover Kandang Agar Awet</h3>
+                    <p class="text-xs text-gray-500 mt-0.5">Perawatan</p>
+                </div>
+                <svg class="w-5 h-5 text-gray-400 group-hover:text-[#8B0000] group-hover:translate-x-1 transition-all flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </a>
+            
+            <!-- Article 3 -->
+            <a href="{{ route('blog.show', 'mengenal-jenis-kayu-untuk-tangkringan') }}" class="flex items-center gap-4 bg-white p-4 rounded-lg border border-gray-100 hover:shadow-md hover:border-[#8B0000]/30 transition-all group" data-aos="fade-up" data-aos-delay="300">
+                <div class="w-14 h-14 flex-shrink-0 bg-gradient-to-br from-gray-600 to-gray-800 rounded-lg flex items-center justify-center">
+                    <svg class="w-7 h-7 text-white/50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="text-sm font-bold text-gray-900 group-hover:text-[#8B0000] transition-colors truncate">Mengenal Jenis Kayu untuk Tangkringan</h3>
+                    <p class="text-xs text-gray-500 mt-0.5">Edukasi</p>
+                </div>
+                <svg class="w-5 h-5 text-gray-400 group-hover:text-[#8B0000] group-hover:translate-x-1 transition-all flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Cara Pemesanan Section (Sesuai Referensi) -->
+<section class="py-16 bg-white font-sans">
+    <div class="max-w-[1200px] mx-auto px-6 lg:px-12">
+        <!-- Header -->
+        <div class="text-center mb-12" data-aos="fade-up">
+            <h2 class="text-xl md:text-2xl font-bold text-gray-900">
+                Hubungi admin / link marketplace untuk melakukan pemesanan layanan.
+            </h2>
+        </div>
+        
+        <!-- 3 Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <!-- Card 1: Telepon / WhatsApp -->
+            <div class="bg-gray-50 p-6 rounded-xl border border-gray-100" data-aos="fade-up" data-aos-delay="100">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm flex-shrink-0">
+                        <svg class="w-6 h-6 text-[#0C2C55]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-lg mb-2">Melalui Telepon atau WhatsApp</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Calon pelanggan dapat langsung menghubungi nomor telepon atau WhatsApp yang tersedia untuk konsultasi dan informasi lebih lanjut.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 2: Formulir Online -->
+            <div class="bg-gray-50 p-6 rounded-xl border border-gray-100" data-aos="fade-up" data-aos-delay="200">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm flex-shrink-0">
+                        <svg class="w-6 h-6 text-[#0C2C55]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-lg mb-2">Mengisi Formulir Pemesanan Online</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Pemesanan dapat dilakukan melalui website resmi dengan mengisi formulir, melalui Tokopedia, Shopee & marketplace lainnya.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Card 3: Kunjungan Langsung -->
+            <div class="bg-gray-50 p-6 rounded-xl border border-gray-100" data-aos="fade-up" data-aos-delay="300">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm flex-shrink-0">
+                        <svg class="w-6 h-6 text-[#0C2C55]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-lg mb-2">Kunjungan Langsung ke Workshop</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Anda juga dapat order produk kami secara offline di workshop kami yang beralamat di Kudus, Jawa Tengah.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4" data-aos="fade-up" data-aos-delay="400">
+            <a href="https://wa.me/{{ config('mujijaya.contact.whatsapp') }}" target="_blank" 
+               class="inline-flex items-center gap-2 px-8 py-3 bg-[#25D366] text-white font-bold text-sm rounded-lg hover:bg-[#20BD5A] transition-all shadow-md">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+                </svg>
+                Konsultasi Sekarang
+            </a>
+            <a href="{{ route('contact.index') }}" 
+               class="inline-flex items-center gap-2 px-8 py-3 bg-white border-2 border-[#25D366] text-[#25D366] font-bold text-sm rounded-lg hover:bg-[#25D366] hover:text-white transition-all">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654z"/>
+                </svg>
+                Hubungi Kami
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ / Help Section -->
+<section class="py-24 bg-white font-sans overflow-hidden border-t border-gray-100">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+        <div class="grid lg:grid-cols-2 gap-16 items-start">
+            <!-- Left: Marketing Copy & Button -->
+            <div data-aos="fade-right">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-6 leading-tight">
+                    FAQ Produk <span class="text-[#0C2C55]">MUJI JAYA</span>
+                </h2>
+            </div>
+            
+            <!-- Right: Accordion -->
+            <div class="flex flex-col gap-4" data-aos="fade-left">
+                <!-- Dropdown items with checked functional icons -->
+                <div class="border border-gray-200 rounded-lg overflow-hidden group">
+                    <button class="w-full flex items-center justify-between p-5 text-left bg-gray-50 hover:bg-gray-100 transition-colors focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-gray-900 text-lg pr-8">Apa saja produk yang dijual di MUJI JAYA?</span>
+                        <svg class="w-5 h-5 text-gray-400 transform transition-transform group-focus-within:rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    </button>
+                    <div class="hidden p-5 bg-white border-t border-gray-100 text-gray-600 leading-relaxed">
+                        Kami memproduksi Sangkar Burung Premium, Aksesoris Kandang, Tangkringan, Krodong, hingga Kaos Komunitas Kicau Mania.
+                    </div>
+                </div>
+                <div class="border border-gray-200 rounded-lg overflow-hidden group">
+                    <button class="w-full flex items-center justify-between p-5 text-left bg-gray-50 hover:bg-gray-100 transition-colors focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-gray-900 text-lg pr-8">Apakah bisa pesan desain custom (Request Model)?</span>
+                        <svg class="w-5 h-5 text-gray-400 transform transition-transform group-focus-within:rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    </button>
+                    <div class="hidden p-5 bg-white border-t border-gray-100 text-gray-600 leading-relaxed">
+                        Tentu bisa! Kami melayani pemesanan Custom sesuai keinginan Anda. Silakan konsultasi via WhatsApp admin kami.
+                    </div>
+                </div>
+                <div class="border border-gray-200 rounded-lg overflow-hidden group">
+                     <button class="w-full flex items-center justify-between p-5 text-left bg-gray-50 hover:bg-gray-100 transition-colors focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-gray-900 text-lg pr-8">Bagaimana cara menjadi Reseller?</span>
+                        <svg class="w-5 h-5 text-gray-400 transform transition-transform group-focus-within:rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    </button>
+                    <div class="hidden p-5 bg-white border-t border-gray-100 text-gray-600 leading-relaxed">
+                        Untuk info reseller dan harga grosir, langsung hubungi kontak WhatsApp kami di halaman Kontak. Ada penawaran spesial!
+                    </div>
+                </div>
+                 <div class="border border-gray-200 rounded-lg overflow-hidden group">
+                     <button class="w-full flex items-center justify-between p-5 text-left bg-gray-50 hover:bg-gray-100 transition-colors focus:outline-none" onclick="toggleFaq(this)">
+                        <span class="font-bold text-gray-900 text-lg pr-8">Apakah melayani pengiriman ke luar pulau?</span>
+                        <svg class="w-5 h-5 text-gray-400 transform transition-transform group-focus-within:rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    </button>
+                    <div class="hidden p-5 bg-white border-t border-gray-100 text-gray-600 leading-relaxed">
+                        Ya, kami melayani pengiriman ke seluruh Indonesia menggunakan ekspedisi terpercaya dengan packing kayu yang aman.
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-@push('scripts')
+<style>
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+</style>
+
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // Testimonial Cleaner Slider
-        const track = document.getElementById('testi-track');
-        const prevBtn = document.getElementById('testi-prev');
-        const nextBtn = document.getElementById('testi-next');
-
-        if (track && prevBtn && nextBtn) {
-            const cardWidth = 400 + 24; // Width + gap
-            let scrollPos = 0;
-
-            nextBtn.addEventListener('click', () => {
-                 const maxScroll = track.scrollWidth - track.clientWidth;
-                 scrollPos = Math.min(scrollPos + cardWidth, maxScroll);
-                 track.style.transform = `translateX(-${scrollPos}px)`;
-            });
-
-            prevBtn.addEventListener('click', () => {
-                 scrollPos = Math.max(scrollPos - cardWidth, 0);
-                 track.style.transform = `translateX(-${scrollPos}px)`;
-            });
+    // FAQ Toggle function embedded
+    function toggleFaq(button) {
+        const content = button.nextElementSibling;
+        const icon = button.querySelector('svg');
+        
+        if (content.classList.contains('hidden')) {
+            content.classList.remove('hidden');
+             if(icon) icon.classList.add('rotate-45');
+        } else {
+            content.classList.add('hidden');
+             if(icon) icon.classList.remove('rotate-45');
         }
+    }
 
-        // FAQ Accordion
-        const faqs = document.querySelectorAll('.faq-toggle');
-        faqs.forEach(faq => {
-            faq.addEventListener('click', () => {
-                const content = faq.nextElementSibling;
-                const icon = faq.querySelector('.icon');
-
-                // Toggle current
-                const isHidden = content.classList.contains('hidden');
-
-                // Close all others
-                document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
-                document.querySelectorAll('.faq-toggle .icon').forEach(i => i.style.transform = 'rotate(0deg)');
-
-                if (isHidden) {
-                    content.classList.remove('hidden');
-                    icon.style.transform = 'rotate(180deg)';
-                }
-            });
-        });
+    document.addEventListener('DOMContentLoaded', () => {
+        const slider = document.getElementById('testimonialSlider');
+        const prevBtn = document.getElementById('prevTestimonial');
+        const nextBtn = document.getElementById('nextTestimonial');
+        const prevBtnMobile = document.getElementById('prevTestimonialMobile');
+        const nextBtnMobile = document.getElementById('nextTestimonialMobile');
+        
+        function scrollNext() {
+            if(!slider) return;
+            const itemWidth = slider.querySelector('div').offsetWidth;
+            slider.scrollBy({ left: itemWidth + 24, behavior: 'smooth' });
+        }
+        
+        function scrollPrev() {
+            if(!slider) return;
+            const itemWidth = slider.querySelector('div').offsetWidth;
+            slider.scrollBy({ left: -(itemWidth + 24), behavior: 'smooth' });
+        }
+        
+        if(nextBtn) nextBtn.addEventListener('click', scrollNext);
+        if(prevBtn) prevBtn.addEventListener('click', scrollPrev);
+        if(nextBtnMobile) nextBtnMobile.addEventListener('click', scrollNext);
+        if(prevBtnMobile) prevBtnMobile.addEventListener('click', scrollPrev);
     });
 </script>
-@endpush
-
-<!-- CTA Section -->
-<section class="py-20 bg-[#F3F2EC] border-t border-gray-100">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center" data-aos="fade-up">
-        <h2 class="text-3xl md:text-4xl font-heading font-bold text-brand-600 mb-4">
-            Tertarik dengan Produk Kami?
-        </h2>
-        <p class="text-gray-600 text-lg mb-10 max-w-2xl mx-auto">
-            Konsultasikan kebutuhan aksesoris burung Anda dengan kami. Kami siap membantu Anda mendapatkan produk terbaik untuk burung kesayangan.
-        </p>
-        
-        @php
-            $whatsappNumber = config('mujijaya.contact.whatsapp');
-            $message = urlencode('Halo ' . config('mujijaya.name') . ', saya ingin bertanya tentang pemesanan produk custom.');
-            $whatsappLink = "https://wa.me/{$whatsappNumber}?text={$message}";
-        @endphp
-        
-        <a href="{{ $whatsappLink }}" 
-           target="_blank"
-           rel="noopener"
-           class="inline-flex items-center gap-3 px-10 py-5 bg-brand-600 text-white font-bold text-lg hover:bg-brand-600 transition-all shadow-xl hover:shadow-2xl hover:-translate-y-1">
-            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-            </svg>
-            Hubungi Kami Sekarang
-        </a>
-    </div>
-</section>
 @endsection

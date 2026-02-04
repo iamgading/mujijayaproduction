@@ -1,12 +1,47 @@
-node_modules
-npm-debug.log
-vendor
+# Git
 .git
+.gitignore
+.gitattributes
+
+# IDE
 .idea
+.vscode
+*.swp
+*.swo
+
+# Dependencies (will be installed in container)
+/node_modules
+/vendor
+
+# Build artifacts
+/public/build
+/public/hot
+
+# Environment files
+.env
 .env.backup
 .env.production
+
+# Logs
 *.log
-storage/logs/*
-storage/framework/cache/*
-storage/framework/sessions/*
-storage/framework/views/*
+npm-debug.log*
+
+# Testing
+/tests
+phpunit.xml
+.phpunit.result.cache
+
+# Docker
+docker-compose.yml
+docker-compose.override.yml
+Dockerfile
+
+# Storage (will be mounted as volume)
+/storage/logs/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+
+# Misc
+README.md
+.editorconfig

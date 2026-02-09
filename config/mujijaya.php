@@ -14,9 +14,9 @@ return [
     ],
     
     'social' => [
-        'instagram' => 'https://instagram.com/mujijaya',
-        'facebook' => 'https://facebook.com/mujijaya',
-        'tiktok' => 'https://tiktok.com/@mujijaya',
+        'instagram' => 'https://www.instagram.com/mujijayasangkar.id?igsh=MXV6a2k5OXdiOXFseA==',
+        'facebook' => 'https://www.facebook.com/share/1EqZ7qTdQv/',
+        'tiktok' => 'https://tiktok.com/@mujijayasangkar.id',
     ],
     
     'maps' => [

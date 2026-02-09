@@ -124,6 +124,36 @@
                     <p class="text-xs text-gray-500 mt-2 text-center">Biarkan kosong jika tidak ingin mengganti gambar.</p>
                 </div>
 
+                <!-- Gallery Management -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 mt-4">
+                    <h3 class="font-semibold text-gray-800 mb-4 border-b pb-2">Galeri Foto</h3>
+                    
+                    <!-- Existing Images -->
+                    @if($product->images->count() > 0)
+                        <div class="grid grid-cols-2 gap-2 mb-4">
+                            @foreach($product->images as $img)
+                                <div class="relative group">
+                                    <div class="aspect-square rounded overflow-hidden border border-gray-200">
+                                        <img src="{{ $img->image_url }}" class="w-full h-full object-cover">
+                                    </div>
+                                    <label class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center cursor-pointer transition-opacity">
+                                        <input type="checkbox" name="deleted_images[]" value="{{ $img->id }}" class="w-5 h-5 text-red-600 rounded focus:ring-red-500">
+                                        <span class="text-white text-xs ml-2 font-bold">Hapus</span>
+                                    </label>
+                                </div>
+                            @endforeach
+                        </div>
+                        <p class="text-xs text-gray-500 mb-4">Centang gambar untuk menghapusnya saat disimpan.</p>
+                    @endif
+
+                    <!-- Upload New -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-gray-700">Upload Foto Baru</label>
+                        <input type="file" name="gallery[]" multiple class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-orange-50 file:text-orange-700 hover:file:bg-orange-100 transition-colors" accept="image/*">
+                        <p class="text-xs text-gray-500">Bisa upload banyak foto sekaligus (Max 2MB per foto).</p>
+                    </div>
+                </div>
+
                 <!-- Settings -->
                 <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100">
                     <h3 class="font-semibold text-gray-800 mb-4 border-b pb-2">Pengaturan</h3>

@@ -11,7 +11,7 @@
     </div>
     
     <!-- Stats Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <!-- Products Stat -->
         <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
             <div class="flex items-center justify-between mb-4">
@@ -38,18 +38,7 @@
             <h3 class="text-gray-500 text-sm font-medium uppercase tracking-wider">Kategori</h3>
         </div>
 
-        <!-- Contacts Stat -->
-        <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
-            <div class="flex items-center justify-between mb-4">
-                <div class="bg-green-100 p-3 rounded-full text-green-600">
-                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                </div>
-                <span class="text-3xl font-bold text-gray-800">{{ $stats['contacts'] ?? 0 }}</span>
-            </div>
-            <h3 class="text-gray-500 text-sm font-medium uppercase tracking-wider">Pesan Masuk</h3>
-        </div>
+
         
         <!-- Users Stat -->
         <div class="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
@@ -94,26 +83,7 @@
             </div>
         </div>
 
-        <!-- Recent Contacts -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
-            <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50">
-                <h3 class="font-bold text-gray-800">Pesan Masuk Terbaru</h3>
-                <a href="#" class="text-sm text-blue-600 hover:text-blue-800 font-medium">Lihat Semua</a>
-            </div>
-            <div class="divide-y divide-gray-100">
-                @forelse($recentContacts as $contact)
-                <div class="p-4 hover:bg-gray-50 transition-colors">
-                    <div class="flex justify-between items-start mb-1">
-                        <h4 class="font-semibold text-gray-800 text-sm">{{ $contact->name }}</h4>
-                        <span class="text-xs text-gray-400">{{ $contact->created_at->diffForHumans() }}</span>
-                    </div>
-                    <p class="text-sm text-gray-600 line-clamp-1">{{ $contact->message }}</p>
-                </div>
-                @empty
-                <div class="p-8 text-center text-gray-500 text-sm">Belum ada pesan masuk.</div>
-                @endforelse
-            </div>
-        </div>
+
     </div>
 </div>
 @endsection

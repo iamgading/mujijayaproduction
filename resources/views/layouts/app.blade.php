@@ -29,33 +29,26 @@
     
     <style>
         html {
-            font-family: 'Inter', sans-serif !important;
             scroll-behavior: smooth;
         }
         
         body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
             width: 100%;
             margin: 0;
             padding: 0;
-            overflow-x: hidden;
-            position: relative;
+            /* overflow-x is handled by the wrapper below - removing from body fixes scroll jank */
         }
         
-        /* Force wrapper to contain everything */
-        #app {
-            overflow-x: hidden;
-            width: 100%;
-            position: relative;
-        }
-        
-        /* Back to Top Button - Above WA button */
+        /* Back to Top Button */
         .back-to-top {
             position: fixed;
             bottom: 90px;
             right: 30px;
             width: 45px;
             height: 45px;
-            background: #000000; /* Black */
+            background: #000000;
             border-radius: 4px;
             display: flex;
             align-items: center;
@@ -87,21 +80,18 @@
     
     @stack('styles')
 </head>
-<body class="bg-white text-gray-900 font-sans overflow-x-hidden" style="background-color: #ffffff !important;">
+<body class="bg-white text-gray-900 font-sans antialiased">
     
-    <!-- Navigation -->
+    <!-- Navigation (Fixed, Outside Wrapper) -->
     @include('components.navigation')
     
-    <!-- Content Wrapper to prevent overflow causing scrollbars -->
-    <div class="w-full overflow-x-hidden relative">
-        <!-- Main Content -->
-        <main class="pt-20">
-            @yield('content')
-        </main>
+    <!-- Content Wrapper (Handles Horizontal Overflow Only) -->
+    <main class="w-full relative pt-20 overflow-x-hidden">
+        @yield('content')
+    </main>
         
-        <!-- Footer -->
-        @include('components.footer')
-    </div>
+    <!-- Footer -->
+    @include('components.footer')
     
     <!-- WhatsApp Popup (Bottom - Below Back to Top) -->
     @include('components.whatsapp-popup')

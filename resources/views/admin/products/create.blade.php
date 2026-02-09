@@ -118,9 +118,18 @@
                             <span class="text-sm">Klik untuk upload (Wajib)</span>
                         </div>
                         
-                        <input type="file" name="image" @change="fileChosen" class="absolute inset-0 opacity-0 cursor-pointer" accept="image/*">
+                        <input type="file" name="image" @change="fileChosen" class="absolute inset-0 opacity-0 cursor-pointer" accept="image/*" required>
                     </div>
                     <p class="text-xs text-gray-500 mt-2 text-center">Format: JPG, PNG, WEBP (Max 2MB)</p>
+                </div>
+
+                <!-- Gallery Upload -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 mt-4">
+                    <h3 class="font-semibold text-gray-800 mb-4 border-b pb-2">Galeri Foto</h3>
+                    <div class="space-y-2">
+                        <input type="file" name="gallery[]" multiple class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-orange-50 file:text-orange-700 hover:file:bg-orange-100 transition-colors" accept="image/*">
+                        <p class="text-xs text-gray-500">Bisa upload banyak foto sekaligus (Max 2MB per foto).</p>
+                    </div>
                 </div>
 
                 <!-- Settings -->

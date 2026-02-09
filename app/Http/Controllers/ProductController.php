@@ -34,7 +34,7 @@ class ProductController extends Controller
     public function show($slug)
     {
         // 1. Try to find in DB first
-        $product = Product::with('category')->active()->where('slug', $slug)->first();
+        $product = Product::with(['category', 'images'])->active()->where('slug', $slug)->first();
 
         // 2. If not found in DB, check for Static Products (Hardcoded for Demo)
         if (!$product) {

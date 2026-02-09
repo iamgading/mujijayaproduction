@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Product extends Model
 {
@@ -11,22 +12,14 @@ class Product extends Model
         'category_id',
         'name',
         'slug',
+        'price',
         'description',
         'short_description',
-        'price',
-        'image',
-        'features',
         'specifications',
-        'is_featured',
+        'features',
+        'image',
         'is_active',
-    ];
-
-    protected $casts = [
-        'features' => 'array',
-        'specifications' => 'array',
-        'is_featured' => 'boolean',
-        'is_active' => 'boolean',
-        'price' => 'integer',
+        'is_featured',
     ];
 
     public function category(): BelongsTo
@@ -34,9 +27,9 @@ class Product extends Model
         return $this->belongsTo(Category::class);
     }
 
-    public function getRouteKeyName(): string
+    public function images(): HasMany
     {
-        return 'slug';
+        return $this->hasMany(ProductImage::class);
     }
 
     public function getFormattedPriceAttribute(): string
@@ -71,9 +64,9 @@ class Product extends Model
     {
         $phone = config('mujijaya.contact.whatsapp');
         $productName = $this->name;
-        $productLink = route('products.show', $this->slug);
+        // $productLink removed as requested
         
-        $message = "Halo Muji Jaya, saya tertarik dengan produk *{$productName}*.\n\nLink: {$productLink}\n\nMohon informasi lebih lanjut mengenai harga dan pemesanan.";
+        $message = "Halo Muji Jaya, saya tertarik dengan produk *{$productName}*.\n\nMohon informasi lebih lanjut mengenai harga dan pemesanan.";
         
         return "https://wa.me/{$phone}?text=" . urlencode($message);
     }

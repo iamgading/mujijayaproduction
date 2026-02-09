@@ -50,6 +50,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
 
     // Products CRUD
     Route::resource('products', AdminProductController::class)->except('show');
+    Route::patch('/products/{product}/toggle-featured', [AdminProductController::class, 'toggleFeatured'])->name('products.toggle-featured');
 
     // Articles CRUD
     Route::resource('articles', \App\Http\Controllers\Admin\ArticleController::class)->except('show');

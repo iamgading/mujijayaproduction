@@ -27,7 +27,7 @@
         </a>
     </h3>
     
-    <div class="text-gray-500 text-sm font-medium">
+    <div class="text-black text-sm font-bold">
         Rp{{ number_format($product->price, 0, ',', '.') }}
     </div>
 </div>

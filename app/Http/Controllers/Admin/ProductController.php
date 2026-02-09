@@ -38,9 +38,10 @@ class ProductController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|max:255',
-            'category_id' => 'nullable|exists:categories,id', // Optional
-            'price' => 'required|numeric|min:0', // Required
-            'image' => 'required|image|max:2048', // Required on create
+            'category_id' => 'nullable|exists:categories,id',
+            'price' => 'required|numeric|min:0',
+            'image' => 'required|image|max:2048',
+            'gallery.*' => 'image|max:2048', // Multiple images
             'description' => 'nullable',
             'short_description' => 'nullable|max:255',
             'specifications' => 'nullable|array',
@@ -50,29 +51,38 @@ class ProductController extends Controller
         ], [
             'name.required' => 'Nama produk wajib diisi.',
             'price.required' => 'Harga produk wajib diisi.',
-            'image.required' => 'Gambar produk wajib diupload.',
+            'image.required' => 'Gambar utama wajib diupload.',
             'image.image' => 'File harus berupa gambar.',
             'image.max' => 'Ukuran gambar maksimal 2MB.',
+            'gallery.*.image' => 'File galeri harus berupa gambar.',
+            'gallery.*.max' => 'Ukuran gambar galeri maksimal 2MB per file.',
         ]);
 
         $data = $validated;
         $data['slug'] = Str::slug($data['name']);
 
-        // Unique Slug Check
         if (Product::where('slug', $data['slug'])->exists()) {
             $data['slug'] .= '-' . time();
         }
 
-        // Image Upload
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('products', 'public');
         }
 
-        // Checkboxes handling
         $data['is_featured'] = $request->boolean('is_featured');
         $data['is_active'] = $request->boolean('is_active', true); 
 
-        Product::create($data);
+        $product = Product::create($data);
+
+        // Handle Gallery Uploads
+        if ($request->hasFile('gallery')) {
+            foreach ($request->file('gallery') as $file) {
+                $path = $file->store('products/gallery', 'public');
+                $product->images()->create([
+                    'image_path' => $path
+                ]);
+            }
+        }
 
         return redirect()->route('admin.products.index')->with('success', 'Produk berhasil ditambahkan!');
     }
@@ -80,6 +90,7 @@ class ProductController extends Controller
     public function edit(Product $product)
     {
         $categories = Category::all();
+        $product->load('images'); // Eager load gallery
         return view('admin.products.edit', compact('product', 'categories'));
     }
 
@@ -87,33 +98,33 @@ class ProductController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|max:255',
-            'category_id' => 'nullable|exists:categories,id', // Optional
-            'price' => 'required|numeric|min:0', // Required
-            'image' => 'nullable|image|max:2048', // Optional on update
+            'category_id' => 'nullable|exists:categories,id',
+            'price' => 'required|numeric|min:0',
+            'image' => 'nullable|image|max:2048',
+            'gallery.*' => 'nullable|image|max:2048',
             'description' => 'nullable',
             'short_description' => 'nullable|max:255',
             'specifications' => 'nullable|array',
             'features' => 'nullable|array',
             'is_featured' => 'nullable|boolean',
             'is_active' => 'nullable|boolean',
+            'deleted_images' => 'nullable|array', // For deleting checkboxes
+            'deleted_images.*' => 'exists:product_images,id',
         ]);
 
         $data = $validated;
         $data['slug'] = Str::slug($data['name']);
 
-        // Unique Slug Check (excluding current product)
         if ($data['slug'] !== $product->slug && Product::where('slug', $data['slug'])->where('id', '!=', $product->id)->exists()) {
             $data['slug'] .= '-' . time();
         }
 
-        // Image Upload
         if ($request->hasFile('image')) {
             if ($product->image && Storage::disk('public')->exists($product->image)) {
                 Storage::disk('public')->delete($product->image);
             }
             $data['image'] = $request->file('image')->store('products', 'public');
         } else {
-            // Keep old image
             unset($data['image']);
         }
         
@@ -122,17 +133,61 @@ class ProductController extends Controller
 
         $product->update($data);
 
+        // Handle Gallery Uploads
+        if ($request->hasFile('gallery')) {
+            foreach ($request->file('gallery') as $file) {
+                $path = $file->store('products/gallery', 'public');
+                $product->images()->create([
+                    'image_path' => $path
+                ]);
+            }
+        }
+
+        // Handle Gallery Deletions
+        if ($request->filled('deleted_images')) {
+            foreach ($request->input('deleted_images') as $imageId) {
+                $image = $product->images()->find($imageId);
+                if ($image) {
+                    if (Storage::disk('public')->exists($image->image_path)) {
+                        Storage::disk('public')->delete($image->image_path);
+                    }
+                    $image->delete();
+                }
+            }
+        }
+
         return redirect()->route('admin.products.index')->with('success', 'Produk berhasil diperbarui!');
     }
 
     public function destroy(Product $product)
     {
+        // Delete Main Image
         if ($product->image && Storage::disk('public')->exists($product->image)) {
             Storage::disk('public')->delete($product->image);
+        }
+
+        // Delete Gallery Images
+        foreach ($product->images as $galleryImage) {
+            if (Storage::disk('public')->exists($galleryImage->image_path)) {
+                Storage::disk('public')->delete($galleryImage->image_path);
+            }
         }
 
         $product->delete();
 
         return redirect()->route('admin.products.index')->with('success', 'Produk berhasil dihapus!');
+    }
+
+    /**
+     * Toggle featured status of a product
+     */
+    public function toggleFeatured(Product $product)
+    {
+        $product->update([
+            'is_featured' => !$product->is_featured
+        ]);
+
+        $status = $product->is_featured ? 'ditambahkan ke' : 'dihapus dari';
+        return redirect()->route('admin.products.index')->with('success', "Produk {$status} Produk Unggulan!");
     }
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Article;
 
 class PageController extends Controller
 {
@@ -69,161 +70,27 @@ class PageController extends Controller
 
     public function blog()
     {
-        // Dummy blog articles
-        $articles = [
-            [
-                'slug' => 'tips-memilih-tangkringan-yang-tepat',
-                'title' => 'Tips Memilih Tangkringan yang Tepat untuk Burung Ocehan',
-                'excerpt' => 'Tangkringan yang tepat sangat penting untuk kesehatan kaki burung. Pelajari cara memilih diameter, bahan, dan tekstur yang sesuai untuk burung ocehan Anda.',
-                'category' => 'Tips & Trik',
-                'author' => 'Tim Muji Jaya',
-                'date' => '28 Januari 2026',
-                'read_time' => '5 menit',
-                'featured' => true,
-            ],
-            [
-                'slug' => 'cara-merawat-cover-kandang-agar-awet',
-                'title' => 'Cara Merawat Cover Kandang Agar Tetap Awet dan Bersih',
-                'excerpt' => 'Cover kandang yang terawat akan lebih awet dan menjaga kesehatan burung. Simak tips mencuci dan menyimpan cover kandang dengan benar.',
-                'category' => 'Perawatan',
-                'author' => 'Tim Muji Jaya',
-                'date' => '25 Januari 2026',
-                'read_time' => '4 menit',
-                'featured' => false,
-            ],
-            [
-                'slug' => 'mengenal-jenis-kayu-untuk-tangkringan',
-                'title' => 'Mengenal Jenis Kayu Terbaik untuk Tangkringan Burung',
-                'excerpt' => 'Tidak semua kayu cocok untuk tangkringan. Pelajari perbedaan kayu jati, sawo, dan mahoni untuk tangkringan burung kesayangan Anda.',
-                'category' => 'Edukasi',
-                'author' => 'Tim Muji Jaya',
-                'date' => '20 Januari 2026',
-                'read_time' => '6 menit',
-                'featured' => true,
-            ],
-            [
-                'slug' => 'persiapan-burung-sebelum-lomba',
-                'title' => 'Persiapan Burung Sebelum Mengikuti Lomba Kicau',
-                'excerpt' => 'Persiapan yang matang adalah kunci sukses di arena lomba. Simak checklist lengkap sebelum membawa burung Anda ke kontes.',
-                'category' => 'Tips & Trik',
-                'author' => 'Tim Muji Jaya',
-                'date' => '15 Januari 2026',
-                'read_time' => '7 menit',
-                'featured' => false,
-            ],
-            [
-                'slug' => 'pentingnya-krodong-untuk-burung-ocehan',
-                'title' => 'Pentingnya Krodong untuk Kesehatan Mental Burung Ocehan',
-                'excerpt' => 'Krodong bukan hanya penutup biasa. Fungsinya sangat penting untuk menjaga mental dan kualitas kicau burung ocehan.',
-                'category' => 'Edukasi',
-                'author' => 'Tim Muji Jaya',
-                'date' => '10 Januari 2026',
-                'read_time' => '5 menit',
-                'featured' => false,
-            ],
-            [
-                'slug' => 'cara-membersihkan-sangkar-burung',
-                'title' => 'Cara Membersihkan Sangkar Burung yang Benar',
-                'excerpt' => 'Kebersihan sangkar berpengaruh pada kesehatan burung. Pelajari cara dan jadwal membersihkan sangkar yang tepat.',
-                'category' => 'Perawatan',
-                'author' => 'Tim Muji Jaya',
-                'date' => '5 Januari 2026',
-                'read_time' => '4 menit',
-                'featured' => false,
-            ],
-        ];
-
-        $categories = ['Semua', 'Tips & Trik', 'Perawatan', 'Edukasi'];
+        $articles = Article::published()->latest()->get();
+        // Since the view uses standard blade loops and model accessors, this should work fine.
+        // We might need to ensure 'categories' are dynamic too.
+        $categories = Article::select('category')->distinct()->pluck('category')->prepend('Semua');
 
         return view('pages.blog', compact('articles', 'categories'));
     }
 
     public function blogDetail($slug)
     {
-        // Dummy article content
-        $articles = [
-            'tips-memilih-tangkringan-yang-tepat' => [
-                'title' => 'Tips Memilih Tangkringan yang Tepat untuk Burung Ocehan',
-                'category' => 'Tips & Trik',
-                'author' => 'Tim Muji Jaya',
-                'date' => '28 Januari 2026',
-                'read_time' => '5 menit',
-                'content' => '
-                    <p class="lead">Tangkringan adalah salah satu komponen penting dalam sangkar burung ocehan. Pemilihan tangkringan yang tepat tidak hanya memberikan kenyamanan, tapi juga menjaga kesehatan kaki burung kesayangan Anda.</p>
-                    
-                    <h2>1. Perhatikan Diameter Tangkringan</h2>
-                    <p>Diameter tangkringan harus disesuaikan dengan ukuran kaki burung. Untuk burung kecil seperti pleci, gunakan diameter 0.8-1 cm. Sementara untuk murai batu atau cucak ijo, diameter 1.2-1.5 cm lebih ideal.</p>
-                    
-                    <h2>2. Pilih Bahan yang Tepat</h2>
-                    <p>Kayu jati adalah pilihan terbaik karena keras, tahan lama, dan tidak mudah berjamur. Kayu sawo juga bagus karena memiliki tekstur alami yang disukai burung. Hindari kayu yang terlalu lunak karena mudah rusak dan bisa menjadi sarang bakteri.</p>
-                    
-                    <h2>3. Perhatikan Tekstur Permukaan</h2>
-                    <p>Tekstur tangkringan sebaiknya tidak terlalu halus dan tidak terlalu kasar. Permukaan yang sedikit bertekstur membantu burung mencengkeram dengan nyaman tanpa melukai kakinya.</p>
-                    
-                    <h2>4. Tangkringan Ulir untuk Latihan</h2>
-                    <p>Tangkringan dengan desain ulir sangat baik untuk melatih kekuatan cengkeraman kaki burung. Variasi diameter pada tangkringan ulir membuat otot kaki burung lebih kuat dan fleksibel.</p>
-                    
-                    <h2>5. Pastikan Finishing Aman</h2>
-                    <p>Jika tangkringan menggunakan finishing, pastikan menggunakan bahan yang aman dan tidak beracun. Finishing natural polish adalah pilihan terbaik karena aman untuk burung.</p>
-                    
-                    <blockquote>
-                        "Tangkringan yang bagus adalah investasi untuk kesehatan burung jangka panjang. Jangan ragu memilih yang berkualitas."
-                    </blockquote>
-                    
-                    <h2>Kesimpulan</h2>
-                    <p>Memilih tangkringan yang tepat membutuhkan pertimbangan diameter, bahan, tekstur, dan finishing. Dengan tangkringan yang sesuai, burung Anda akan lebih nyaman dan sehat, sehingga bisa tampil maksimal saat berkicau.</p>
-                ',
-            ],
-            'cara-merawat-cover-kandang-agar-awet' => [
-                'title' => 'Cara Merawat Cover Kandang Agar Tetap Awet dan Bersih',
-                'category' => 'Perawatan',
-                'author' => 'Tim Muji Jaya',
-                'date' => '25 Januari 2026',
-                'read_time' => '4 menit',
-                'content' => '
-                    <p class="lead">Cover kandang atau krodong adalah investasi penting untuk burung ocehan Anda. Dengan perawatan yang tepat, cover kandang bisa awet bertahun-tahun.</p>
-                    
-                    <h2>1. Cuci Secara Berkala</h2>
-                    <p>Cuci cover kandang minimal 2 minggu sekali menggunakan deterjen lembut. Hindari pemutih karena bisa merusak serat kain.</p>
-                    
-                    <h2>2. Jemur dengan Benar</h2>
-                    <p>Jemur di tempat teduh, hindari sinar matahari langsung yang bisa membuat warna pudar. Pastikan cover benar-benar kering sebelum digunakan kembali.</p>
-                    
-                    <h2>3. Simpan di Tempat Kering</h2>
-                    <p>Saat tidak digunakan, simpan cover kandang di tempat yang kering dan bebas serangga. Gunakan plastik atau container tertutup.</p>
-                    
-                    <h2>4. Hindari Bahan Kimia Keras</h2>
-                    <p>Jangan gunakan bahan kimia keras saat mencuci. Residu kimia bisa berbahaya untuk burung.</p>
-                    
-                    <h2>5. Periksa Kondisi Secara Rutin</h2>
-                    <p>Periksa jahitan dan kondisi kain secara berkala. Segera perbaiki jika ada yang rusak agar tidak makin parah.</p>
-                ',
-            ],
-        ];
+        $article = Article::published()->where('slug', $slug)->firstOrFail();
 
-        $article = $articles[$slug] ?? null;
+        // Related articles: same category, not current, limit 2
+        $relatedArticles = Article::published()
+            ->where('category', $article->category)
+            ->where('id', '!=', $article->id)
+            ->latest()
+            ->take(2)
+            ->get();
 
-        if (!$article) {
-            abort(404);
-        }
-
-        // Related articles (dummy)
-        $relatedArticles = [
-            [
-                'slug' => 'mengenal-jenis-kayu-untuk-tangkringan',
-                'title' => 'Mengenal Jenis Kayu Terbaik untuk Tangkringan',
-                'category' => 'Edukasi',
-                'date' => '20 Januari 2026',
-            ],
-            [
-                'slug' => 'pentingnya-krodong-untuk-burung-ocehan',
-                'title' => 'Pentingnya Krodong untuk Kesehatan Burung',
-                'category' => 'Edukasi',
-                'date' => '10 Januari 2026',
-            ],
-        ];
-
-        return view('pages.blog-detail', compact('article', 'slug', 'relatedArticles'));
+        return view('pages.blog-detail', compact('article', 'relatedArticles'));
     }
 
     public function reseller()

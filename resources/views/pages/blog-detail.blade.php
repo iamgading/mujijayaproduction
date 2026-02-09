@@ -1,16 +1,18 @@
 @extends('layouts.app')
 
 @section('title', $article['title'])
+@section('meta_description', $article->excerpt)
+@section('meta_image', $article->image_url)
 
 @section('content')
 <!-- Progress Bar -->
 <div class="fixed top-0 left-0 w-full h-1 z-50">
-    <div class="h-full bg-[#8B0000] width-0" id="readingProgress"></div>
+    <div class="h-full bg-black width-0" id="readingProgress"></div>
 </div>
 
 <article class="font-sans min-h-screen bg-white">
     <!-- Header / Cover -->
-    <header class="bg-[#0C2C55] py-20 md:py-32 relative overflow-hidden">
+    <header class="bg-black py-20 md:py-32 relative overflow-hidden">
         <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(white 1px, transparent 1px); background-size: 24px 24px;"></div>
         <div class="max-w-4xl mx-auto px-6 relative z-10 text-center">
             <div class="inline-flex items-center gap-2 px-3 py-1 bg-white/10 text-white rounded-full text-sm font-semibold mb-6 backdrop-blur-sm">
@@ -37,14 +39,14 @@
     <div class="max-w-3xl mx-auto px-6 py-16">
         <!-- Breadcrumb -->
         <nav class="flex text-sm text-gray-500 mb-8 overflow-x-auto whitespace-nowrap">
-            <a href="{{ route('home') }}" class="hover:text-[#0C2C55]">Beranda</a>
+            <a href="{{ route('home') }}" class="hover:text-black">Beranda</a>
             <span class="mx-2">/</span>
-            <a href="{{ route('blog') }}" class="hover:text-[#0C2C55]">Artikel</a>
+            <a href="{{ route('blog') }}" class="hover:text-black">Artikel</a>
             <span class="mx-2">/</span>
             <span class="text-gray-900 truncate">{{ Str::limit($article['title'], 30) }}</span>
         </nav>
 
-        <div class="prose prose-lg prose-headings:font-bold prose-headings:text-[#0C2C55] prose-a:text-[#8B0000] max-w-none">
+        <div class="prose prose-lg prose-headings:font-bold prose-headings:text-black prose-a:text-black max-w-none">
             {!! $article['content'] !!}
         </div>
 
@@ -79,9 +81,9 @@
                 <h3 class="text-2xl font-bold text-gray-900 mb-6">Artikel Terkait</h3>
                 <div class="grid md:grid-cols-2 gap-6">
                     @foreach($relatedArticles as $related)
-                        <a href="{{ route('blog.show', $related['slug']) }}" class="block p-6 border border-gray-100 rounded-xl hover:bg-gray-50 hover:border-[#8B0000]/30 transition-all group">
-                            <span class="text-xs font-bold text-[#0C2C55]">{{ $related['category'] }}</span>
-                            <h4 class="text-lg font-bold text-gray-900 mt-2 group-hover:text-[#8B0000]">{{ $related['title'] }}</h4>
+                        <a href="{{ route('blog.show', $related['slug']) }}" class="block p-6 border border-gray-100 rounded-xl hover:bg-gray-50 hover:border-black transition-all group">
+                            <span class="text-xs font-bold text-black">{{ $related['category'] }}</span>
+                            <h4 class="text-lg font-bold text-gray-900 mt-2 group-hover:underline">{{ $related['title'] }}</h4>
                             <span class="text-xs text-gray-400 mt-4 block">{{ $related['date'] }}</span>
                         </a>
                     @endforeach

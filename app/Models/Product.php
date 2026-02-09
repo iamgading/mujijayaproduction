@@ -46,10 +46,15 @@ class Product extends Model
 
     public function getImageUrlAttribute(): string
     {
-        if ($this->image && file_exists(public_path('images/products/' . $this->image))) {
-            return asset('images/products/' . $this->image);
+        if (!$this->image) {
+            return asset('images/placeholder.svg');
         }
-        return asset('images/placeholder.svg');
+
+        if (str_starts_with($this->image, 'images/')) {
+            return asset($this->image);
+        }
+
+        return asset('storage/' . $this->image);
     }
 
     public function scopeActive($query)
@@ -60,5 +65,16 @@ class Product extends Model
     public function scopeFeatured($query)
     {
         return $query->where('is_featured', true);
+    }
+
+    public function getWhatsappLinkAttribute()
+    {
+        $phone = config('mujijaya.contact.whatsapp');
+        $productName = $this->name;
+        $productLink = route('products.show', $this->slug);
+        
+        $message = "Halo Muji Jaya, saya tertarik dengan produk *{$productName}*.\n\nLink: {$productLink}\n\nMohon informasi lebih lanjut mengenai harga dan pemesanan.";
+        
+        return "https://wa.me/{$phone}?text=" . urlencode($message);
     }
 }

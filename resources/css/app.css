@@ -9,16 +9,16 @@
 @theme {
     --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
     
-    /* Navy Blue Theme */
-    --color-primary: #0C2C55;
-    --color-primary-hover: #082040;
+    /* Black & White Theme */
+    --color-primary: #000000;
+    --color-primary-hover: #1a1a1a;
     
     /* Branding */
-    --color-brand-50: #f0f4f8;
-    --color-brand-100: #d9e2ec;
-    --color-brand-500: #0C2C55;
-    --color-brand-600: #092344;
-    --color-brand-900: #041122;
+    --color-brand-50: #f9f9f9;
+    --color-brand-100: #f0f0f0;
+    --color-brand-500: #000000;
+    --color-brand-600: #000000;
+    --color-brand-900: #000000;
 }
 
 /* Button & Link Styles */

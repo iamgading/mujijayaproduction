@@ -16,8 +16,9 @@ class AdminUserSeeder extends Seeder
         User::updateOrCreate(
             ['email' => 'admin@mujijaya.com'],
             [
-                'name' => 'Super Admin',
-                'password' => Hash::make('admin123'),
+                'username' => 'mujijaya',
+                'name' => 'Muji Jaya Admin',
+                'password' => Hash::make('kudus2026'),
                 'role' => 'admin',
             ]
         );

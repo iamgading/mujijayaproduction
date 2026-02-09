@@ -18,96 +18,54 @@ class HomeController extends Controller
 
         $categories = Category::withCount('products')->get();
 
-        // Dummy Testimonials Data
+        // Dummy Testimonials Data (Gaul Jateng/Jatim Style)
         $testimonials = [
             [
-                'name' => 'Reza Darmansyah',
-                'location' => 'Blitar',
-                'content' => 'Solusi tepat buat merintis murai kompetisi. Sangkar presisi, desain mewah, dan sangat kokoh. Burung jadi lebih percaya diri saat digantang.',
-                'rating' => 5
-            ],
-            [
-                'name' => 'Rahmad Prihambudi',
-                'location' => 'Gresik',
-                'content' => 'Ilmunya mudah diterima, merch nya juga sampai tepat waktu. Kualitas kaos dan aksesoris lainnya sangat premium, tidak mengecewakan.',
-                'rating' => 5
-            ],
-            [
-                'name' => 'Fernanda',
-                'location' => 'Madiun',
-                'content' => 'Banyakin lagi om produk & variannya, saya udh punya kaos dan krodongnya awet poll keren. Ditunggu model-model terbarunya.',
-                'rating' => 5
-            ],
-            [
-                'name' => 'Budi Santoso',
-                'location' => 'Jakarta Selatan',
-                'content' => 'Finishing sangkarnya sangat halus. Jeruji rapi dan catnya tahan lama. Sudah pakai 1 tahun masih seperti baru. Recommended seller!',
-                'rating' => 5
-            ],
-            [
-                'name' => 'Agus Setiawan',
-                'location' => 'Semarang',
-                'content' => 'Pelayanan ramah dan pengiriman cepat. Barang sampai dengan aman tanpa cacat sedikitpun. Kualitas packing juara.',
-                'rating' => 5
-            ],
-            [
-                'name' => 'Dewi Lestari',
+                'name' => 'Cak Bowo Wani',
                 'location' => 'Surabaya',
-                'content' => 'Aksesoris tangkringannya sangat detail dan nyaman buat burung. Kelihatan kalau pengerjaannya pakai hati. Sukses terus Muji Jaya.',
+                'content' => 'Cuk, sangkarmu jan mbois ilakes! Manukku langsung gacor dor gak onok obate. Pengiriman cepet sisan, pokoke Muji Jaya jos gandos kotos-kotos!',
                 'rating' => 5
             ],
             [
-                'name' => 'Eko Prasetyo',
-                'location' => 'Solo',
-                'content' => 'Suka banget sama desain krodongnya. Bahan tebal tapi adem, burung jadi tenang saat istirahat. Sablonannya juga mantap.',
-                'rating' => 4
-            ],
-            [
-                'name' => 'Hendra Gunawan',
-                'location' => 'Bandung',
-                'content' => 'Harga sangat bersaing untuk kualitas segini. Jauh lebih bagus daripada produk import yang harganya selangit. Lokal pride!',
+                'name' => 'Mas Yoyok Semar',
+                'location' => 'Semarang',
+                'content' => 'Barang istimewa, rego kakyawan alias bersahabat pol. Garapane alus tenan, rapi jali. Suwun Mas Gading, mugo laris manis tanjung kimpul!',
                 'rating' => 5
             ],
             [
-                'name' => 'Iwan Fals',
-                'location' => 'Depok',
-                'content' => 'Respon admin cepat, konsultasi enak. Produk custom sesuai banget sama ekspektasi saya. Terima kasih Muji Jaya Production.',
-                'rating' => 5
-            ],
-            [
-                'name' => 'Joko Widodo',
-                'location' => 'Tangerang',
-                'content' => 'Sudah langganan beli pakan dan vitamin juga di sini. Burung sehat, performa stabil. Toko aksesoris burung terlengkap.',
-                'rating' => 5
-            ],
-            [
-                'name' => 'Kiki Fatmala',
-                'location' => 'Bekasi',
-                'content' => 'Pengiriman ke Bekasi super cepat. Pesan pagi, besok sore sudah sampai. Barang original dan sesuai deskripsi.',
-                'rating' => 5
-            ],
-            [
-                'name' => 'Lukman Hakim',
-                'location' => 'Yogyakarta',
-                'content' => 'Sangkar Muji Jaya emang beda. Aura mewahnya keluar banget pas di lapangan. Teman-teman komunitas banyak yang nanya beli di mana.',
-                'rating' => 5
-            ],
-            [
-                'name' => 'Maulana',
+                'name' => 'Sam Rendi Arema',
                 'location' => 'Malang',
-                'content' => 'Buat reseller sangat menguntungkan. Harga grosir masih masuk akal buat dijual lagi. Support penjualannya juga oke banget.',
+                'content' => 'Ayas tuku nang kene gak nyesel blass. Sangkar Murai ne ngganteng pol, mevvah! Review jujur no tipu-tipu, recommended seller wes pokoke.',
                 'rating' => 5
             ],
             [
-                'name' => 'Nanda Putra',
-                'location' => 'Sidoarjo',
-                'content' => 'Terima kasih bonus stikernya om. Hal kecil tapi bikin senang pelanggan. Kualitas barang tidak perlu diragukan lagi.',
-                'rating' => 4
+                'name' => 'Bocah Ngapak',
+                'location' => 'Purwokerto',
+                'content' => 'Sangkare apik tenan lih, ora ngapak ora kepenak. Manuke dadi tambah gahar nang gantangan. Regane miring kualitase osi (oke punya).',
+                'rating' => 5
             ],
             [
-                'name' => 'Oscar Wijaya',
-                'location' => 'Bali',
-                'content' => 'Kirim ke Bali aman sentosa. Packing kayu sangat safety. Sangkar sampai tanpa lecet sedikitpun. Matur suksma!',
+                'name' => 'Kang Asep Solo',
+                'location' => 'Solo',
+                'content' => 'Ampun djago! Kualitas e ora main-main, jan top markotop. Bakul e ramah, fast respon. Matur nuwun sanget, sesuk order meneh nggih!',
+                'rating' => 5
+            ],
+            [
+                'name' => 'Juragan Kicau',
+                'location' => 'Gresik',
+                'content' => 'Gak bahaya ta? Sangkar apik ngene didol murah! Asli wenak dipandang, manuk jadi anteng. Wajib beli nang kene rek, ojok liyane.',
+                'rating' => 5
+            ],
+            [
+                'name' => 'Mas Doni Kudus',
+                'location' => 'Kudus',
+                'content' => 'Panggone tonggo dewe, kualitas internasional. Sangkar harian rasa kontes. Sukses terus Muji Jaya, bakul e amanah pol.',
+                'rating' => 5
+            ],
+            [
+                'name' => 'Om Tole Jogja',
+                'location' => 'Yogyakarta',
+                'content' => 'Istimewa! Sangkare nJawani banget, klasiknya dapet, mewahnya dapet. Rego cocok ning kantong pelajar. Mantap jiwa!',
                 'rating' => 5
             ],
         ];

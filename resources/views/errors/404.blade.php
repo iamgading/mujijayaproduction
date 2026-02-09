@@ -43,7 +43,7 @@
     <div class="text-center max-w-xl mx-auto">
         <!-- 404 Illustration -->
         <div class="animate-float mb-8">
-            <svg class="w-64 h-64 mx-auto text-brand-600" viewBox="0 0 200 200" fill="none">
+            <svg class="w-64 h-64 mx-auto text-black" viewBox="0 0 200 200" fill="none">
                 <!-- Bird Cage -->
                 <ellipse cx="100" cy="180" rx="60" ry="10" fill="currentColor" opacity="0.1"/>
                 <path d="M60 60 L100 30 L140 60" stroke="currentColor" stroke-width="4" fill="none"/>
@@ -63,7 +63,7 @@
         </div>
         
         <!-- Error Code -->
-        <h1 class="text-8xl md:text-9xl font-heading font-bold text-brand-600 mb-4">404</h1>
+        <h1 class="text-8xl md:text-9xl font-heading font-bold text-black mb-4">404</h1>
         
         <!-- Error Message -->
         <h2 class="text-2xl md:text-3xl font-heading font-semibold text-gray-800 mb-4">Halaman Tidak Ditemukan</h2>
@@ -74,14 +74,14 @@
         <!-- Action Buttons -->
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="{{ url('/') }}" 
-               class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-600 text-white font-semibold hover:bg-brand-800 transition-all shadow-lg">
+               class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-black text-white font-semibold hover:bg-gray-800 transition-all shadow-lg">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                 </svg>
                 Kembali ke Beranda
             </a>
             <a href="{{ url('/produk') }}" 
-               class="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-gray-300 text-gray-700 font-semibold hover:border-black hover:text-brand-600 transition-all">
+               class="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-gray-300 text-gray-700 font-semibold hover:border-black hover:text-black transition-all">
                 Lihat Produk
             </a>
         </div>
@@ -89,7 +89,7 @@
         <!-- Contact Info -->
         <p class="mt-12 text-sm text-gray-500">
             Butuh bantuan? 
-            <a href="https://wa.me/{{ config('mujijaya.contact.whatsapp') }}" class="text-brand-600 hover:underline">Hubungi kami via WhatsApp</a>
+            <a href="https://wa.me/{{ config('mujijaya.contact.whatsapp') }}" class="text-black font-bold hover:underline">Hubungi kami via WhatsApp</a>
         </p>
     </div>
 </body>

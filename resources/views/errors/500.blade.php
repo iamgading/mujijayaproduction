@@ -44,7 +44,7 @@
     <div class="text-center max-w-xl mx-auto">
         <!-- 500 Illustration -->
         <div class="mb-8">
-            <svg class="w-48 h-48 mx-auto text-brand-600 animate-shake" viewBox="0 0 200 200" fill="none">
+            <svg class="w-48 h-48 mx-auto text-black animate-shake" viewBox="0 0 200 200" fill="none">
                 <!-- Tools/Wrench -->
                 <circle cx="100" cy="100" r="70" stroke="currentColor" stroke-width="6" fill="none" stroke-dasharray="20 10"/>
                 <path d="M80 80 L90 90 L85 95 L120 130 L130 120 L95 85 L100 80 L80 80Z" fill="currentColor"/>
@@ -56,7 +56,7 @@
         </div>
         
         <!-- Error Code -->
-        <h1 class="text-8xl md:text-9xl font-heading font-bold text-brand-600 mb-4">500</h1>
+        <h1 class="text-8xl md:text-9xl font-heading font-bold text-black mb-4">500</h1>
         
         <!-- Error Message -->
         <h2 class="text-2xl md:text-3xl font-heading font-semibold text-gray-800 mb-4">Terjadi Kesalahan Server</h2>
@@ -67,14 +67,14 @@
         <!-- Action Buttons -->
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="{{ url('/') }}" 
-               class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-brand-600 text-white font-semibold hover:bg-brand-800 transition-all shadow-lg">
+               class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-black text-white font-semibold hover:bg-gray-800 transition-all shadow-lg">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                 </svg>
                 Kembali ke Beranda
             </a>
             <button onclick="location.reload()" 
-                    class="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-gray-300 text-gray-700 font-semibold hover:border-black hover:text-brand-600 transition-all">
+                    class="inline-flex items-center justify-center gap-2 px-8 py-4 border-2 border-gray-300 text-gray-700 font-semibold hover:border-black hover:text-black transition-all">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                 </svg>
@@ -85,7 +85,7 @@
         <!-- Contact Info -->
         <p class="mt-12 text-sm text-gray-500">
             Masalah berlanjut? 
-            <a href="https://wa.me/{{ config('mujijaya.contact.whatsapp') }}" class="text-brand-600 hover:underline">Hubungi kami via WhatsApp</a>
+            <a href="https://wa.me/{{ config('mujijaya.contact.whatsapp') }}" class="text-black font-bold hover:underline">Hubungi kami via WhatsApp</a>
         </p>
     </div>
 </body>

@@ -11,10 +11,21 @@ use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $products = Product::with('category')->latest()->paginate(10);
-        return view('admin.products.index', compact('products'));
+        $products = Product::with('category')
+            ->when($request->search, function ($query) use ($request) {
+                $query->where('name', 'like', '%' . $request->search . '%');
+            })
+            ->when($request->category, function ($query) use ($request) {
+                $query->where('category_id', $request->category);
+            })
+            ->latest()
+            ->paginate(10);
+
+        $categories = Category::all();
+
+        return view('admin.products.index', compact('products', 'categories'));
     }
 
     public function create()
@@ -27,26 +38,41 @@ class ProductController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|max:255',
-            'category_id' => 'required|exists:categories,id',
-            'price' => 'nullable|numeric|min:0',
+            'category_id' => 'nullable|exists:categories,id', // Optional
+            'price' => 'required|numeric|min:0', // Required
+            'image' => 'required|image|max:2048', // Required on create
             'description' => 'nullable',
-            'specs' => 'nullable|array',
+            'short_description' => 'nullable|max:255',
+            'specifications' => 'nullable|array',
+            'features' => 'nullable|array',
             'is_featured' => 'nullable|boolean',
-            'image' => 'nullable|image|max:2048',
+            'is_active' => 'nullable|boolean',
+        ], [
+            'name.required' => 'Nama produk wajib diisi.',
+            'price.required' => 'Harga produk wajib diisi.',
+            'image.required' => 'Gambar produk wajib diupload.',
+            'image.image' => 'File harus berupa gambar.',
+            'image.max' => 'Ukuran gambar maksimal 2MB.',
         ]);
 
-        $validated['slug'] = Str::slug($validated['name']);
-        $validated['specs'] = $validated['specs'] ?? [];
+        $data = $validated;
+        $data['slug'] = Str::slug($data['name']);
 
-        if (Product::where('slug', $validated['slug'])->exists()) {
-            $validated['slug'] = $validated['slug'] . '-' . time();
+        // Unique Slug Check
+        if (Product::where('slug', $data['slug'])->exists()) {
+            $data['slug'] .= '-' . time();
         }
 
+        // Image Upload
         if ($request->hasFile('image')) {
-            $validated['image'] = $request->file('image')->store('products', 'public');
+            $data['image'] = $request->file('image')->store('products', 'public');
         }
 
-        Product::create($validated);
+        // Checkboxes handling
+        $data['is_featured'] = $request->boolean('is_featured');
+        $data['is_active'] = $request->boolean('is_active', true); 
+
+        Product::create($data);
 
         return redirect()->route('admin.products.index')->with('success', 'Produk berhasil ditambahkan!');
     }
@@ -61,30 +87,40 @@ class ProductController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|max:255',
-            'category_id' => 'required|exists:categories,id',
-            'price' => 'nullable|numeric|min:0',
+            'category_id' => 'nullable|exists:categories,id', // Optional
+            'price' => 'required|numeric|min:0', // Required
+            'image' => 'nullable|image|max:2048', // Optional on update
             'description' => 'nullable',
-            'specs' => 'nullable|array',
+            'short_description' => 'nullable|max:255',
+            'specifications' => 'nullable|array',
+            'features' => 'nullable|array',
             'is_featured' => 'nullable|boolean',
-            'image' => 'nullable|image|max:2048',
+            'is_active' => 'nullable|boolean',
         ]);
 
-        $validated['slug'] = Str::slug($validated['name']);
+        $data = $validated;
+        $data['slug'] = Str::slug($data['name']);
 
-        if ($validated['slug'] !== $product->slug && Product::where('slug', $validated['slug'])->where('id', '!=', $product->id)->exists()) {
-            $validated['slug'] = $validated['slug'] . '-' . time();
+        // Unique Slug Check (excluding current product)
+        if ($data['slug'] !== $product->slug && Product::where('slug', $data['slug'])->where('id', '!=', $product->id)->exists()) {
+            $data['slug'] .= '-' . time();
         }
 
-        $validated['specs'] = $validated['specs'] ?? [];
-
+        // Image Upload
         if ($request->hasFile('image')) {
             if ($product->image && Storage::disk('public')->exists($product->image)) {
                 Storage::disk('public')->delete($product->image);
             }
-            $validated['image'] = $request->file('image')->store('products', 'public');
+            $data['image'] = $request->file('image')->store('products', 'public');
+        } else {
+            // Keep old image
+            unset($data['image']);
         }
+        
+        $data['is_featured'] = $request->boolean('is_featured');
+        $data['is_active'] = $request->boolean('is_active');
 
-        $product->update($validated);
+        $product->update($data);
 
         return redirect()->route('admin.products.index')->with('success', 'Produk berhasil diperbarui!');
     }

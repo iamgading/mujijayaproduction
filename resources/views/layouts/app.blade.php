@@ -3,8 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="{{ config('mujijaya.tagline') }} - {{ config('mujijaya.description') }}">
-    <meta name="keywords" content="aksesoris burung, tangkringan, cover kandang, kudus, jawa tengah">
+    <meta name="description" content="@yield('meta_description', config('mujijaya.tagline') . ' - ' . config('mujijaya.description'))">
+    <meta name="keywords" content="@yield('meta_keywords', 'aksesoris burung, tangkringan, cover kandang, kudus, jawa tengah')">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="@yield('title', config('mujijaya.name'))">
+    <meta property="og:description" content="@yield('meta_description', config('mujijaya.description'))">
+    <meta property="og:image" content="@yield('meta_image', asset('logo.png'))">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:type" content="website">
     <title>@yield('title', config('mujijaya.name')) - {{ config('mujijaya.tagline') }}</title>
     
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
@@ -21,9 +28,24 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
     <style>
-        html, body {
+        html {
             font-family: 'Inter', sans-serif !important;
             scroll-behavior: smooth;
+        }
+        
+        body {
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Force wrapper to contain everything */
+        #app {
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
         }
         
         /* Back to Top Button - Above WA button */
@@ -33,7 +55,7 @@
             right: 30px;
             width: 45px;
             height: 45px;
-            background: #0C2C55; /* Navy */
+            background: #000000; /* Black */
             border-radius: 4px;
             display: flex;
             align-items: center;
@@ -55,7 +77,7 @@
         }
 
         .back-to-top:hover {
-            background-color: #082040;
+            background-color: #333333;
         }
         
         [data-aos] {
@@ -65,18 +87,21 @@
     
     @stack('styles')
 </head>
-<body class="bg-gray-50 text-gray-900 font-sans overflow-x-hidden">
+<body class="bg-white text-gray-900 font-sans overflow-x-hidden" style="background-color: #ffffff !important;">
     
     <!-- Navigation -->
     @include('components.navigation')
     
-    <!-- Main Content -->
-    <main class="pt-20">
-        @yield('content')
-    </main>
-    
-    <!-- Footer -->
-    @include('components.footer')
+    <!-- Content Wrapper to prevent overflow causing scrollbars -->
+    <div class="w-full overflow-x-hidden relative">
+        <!-- Main Content -->
+        <main class="pt-20">
+            @yield('content')
+        </main>
+        
+        <!-- Footer -->
+        @include('components.footer')
+    </div>
     
     <!-- WhatsApp Popup (Bottom - Below Back to Top) -->
     @include('components.whatsapp-popup')

@@ -17,7 +17,7 @@ class AuthController extends Controller
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email' => 'required|email',
+            'username' => 'required',
             'password' => 'required',
         ]);
 
@@ -31,12 +31,12 @@ class AuthController extends Controller
 
             Auth::logout();
             return back()->withErrors([
-                'email' => 'Anda tidak memiliki akses admin.',
+                'username' => 'Anda tidak memiliki akses admin.',
             ]);
         }
 
         return back()->withErrors([
-            'email' => 'Email atau password salah.',
+            'username' => 'Username atau password salah.',
         ]);
     }
 

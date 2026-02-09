@@ -7,13 +7,13 @@
 
 <div class="fixed bottom-6 right-6 z-50">
     <!-- Pulse Animation Ring -->
-    <div class="absolute inset-0 bg-brand-600 animate-ping opacity-20"></div>
+    <div class="absolute inset-0 bg-[#25D366] animate-ping opacity-20"></div>
     
     <!-- Main Button -->
     <a href="{{ $whatsappLink }}" 
        target="_blank"
        rel="noopener"
-       class="relative flex items-center gap-3 bg-brand-600 text-white px-4 py-3 hover:bg-brand-700 transition-all group"
+       class="relative flex items-center gap-3 bg-[#25D366] text-white px-4 py-3 hover:bg-[#20ba5a] transition-all group"
        aria-label="Chat via WhatsApp">
         <!-- WhatsApp Icon -->
         <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">

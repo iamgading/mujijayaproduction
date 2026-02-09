@@ -38,11 +38,20 @@ Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('admin.lo
 Route::post('/admin/login', [AuthController::class, 'login'])->name('admin.login.post');
 Route::post('/admin/logout', [AuthController::class, 'logout'])->name('admin.logout');
 
+// Fallback to login
+Route::redirect('/admin', '/admin/login');
+
 // Admin Panel (Protected)
 Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
 
+    // Categories CRUD
+    Route::resource('categories', \App\Http\Controllers\Admin\CategoryController::class);
+
     // Products CRUD
     Route::resource('products', AdminProductController::class)->except('show');
+
+    // Articles CRUD
+    Route::resource('articles', \App\Http\Controllers\Admin\ArticleController::class)->except('show');
 });
 
